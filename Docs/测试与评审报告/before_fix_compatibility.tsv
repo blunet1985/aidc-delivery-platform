@@ -1,0 +1,7 @@
+A_only_PFC	PASS	PASS	-	OK
+B_only_PFC	PASS	FAIL	PFC_WD_SCOPE_LEAK	CHECK
+A_class_only	PASS	FAIL	ADVANCED_POLICY_LEAKED_TO_PORT	CHECK
+changed_vlan	PASS	PASS	-	OK
+changed_priority	PASS	PASS	-	OK
+mixed_vlan	FAIL	PASS	-	CHECK
+6 cases, 3 require review

@@ -1,0 +1,8 @@
+all:
+  hosts:
+    switch:
+      ansible_host: 192.0.2.10
+      ansible_user: admin
+      ansible_password: "<CHANGE_ME_DO_NOT_COMMIT>"
+      ansible_connection: ansible.netcommon.network_cli
+      ansible_network_os: community.network.sonic

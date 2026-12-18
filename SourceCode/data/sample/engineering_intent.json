@@ -1,0 +1,619 @@
+{
+  "version": "1.1",
+  "deployable": false,
+  "fabric": {
+    "project": "AIDC_QoS_13",
+    "arch": "2tier",
+    "pods": 1,
+    "leaf": 2,
+    "spine": 2,
+    "core": 2,
+    "endpoint": "GPU服务器",
+    "epcount": 4,
+    "speed": 400,
+    "epLinks": 1,
+    "uplinks": 1,
+    "options": {
+      "vlan": 100,
+      "asn": 65001,
+      "pool": "192.0.2.0/24",
+      "lossless": true,
+      "priority": 3,
+      "device_asns": {},
+      "server_vlans": {}
+    }
+  },
+  "profile_sha256": "8776d06371955cbec2a02c0f71819e5646c41d6b3ac9fd7336b4898634233977",
+  "mapping_sha256": "b8f8053f12dc6cc87af9eaad2b95eae9c5e6cecb70f712c1dc24e89d60e3c72b",
+  "devices": {
+    "pod_1_leaf_1": {
+      "role": "leaf",
+      "asn": 65001,
+      "policy": "无损 A",
+      "access_policy": "无损 B",
+      "fabric_policy": "继承"
+    },
+    "pod_1_leaf_2": {
+      "role": "leaf",
+      "asn": 65002,
+      "policy": "无损 A",
+      "access_policy": "继承",
+      "fabric_policy": "继承"
+    },
+    "spine_1": {
+      "role": "spine",
+      "asn": 65003,
+      "policy": "无损 A",
+      "access_policy": "继承",
+      "fabric_policy": "继承"
+    },
+    "spine_2": {
+      "role": "spine",
+      "asn": 65004,
+      "policy": "无损 A",
+      "access_policy": "继承",
+      "fabric_policy": "继承"
+    }
+  },
+  "servers": {
+    "pod_1_endpoint_1": {
+      "vlan": 100,
+      "connections": 2
+    },
+    "pod_1_endpoint_2": {
+      "vlan": 100,
+      "connections": 2
+    },
+    "pod_1_endpoint_3": {
+      "vlan": 100,
+      "connections": 2
+    },
+    "pod_1_endpoint_4": {
+      "vlan": 100,
+      "connections": 2
+    }
+  },
+  "links": {
+    "LNK-0001": {
+      "speed_gbps": 400,
+      "kind": "access",
+      "a": {
+        "device": "pod_1_endpoint_1",
+        "interface": "NIC1",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_1",
+        "interface": "Ethernet0",
+        "panel": "DGE1",
+        "policy": "无损 B",
+        "policy_source": "access"
+      }
+    },
+    "LNK-0002": {
+      "speed_gbps": 400,
+      "kind": "access",
+      "a": {
+        "device": "pod_1_endpoint_1",
+        "interface": "NIC2",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_2",
+        "interface": "Ethernet0",
+        "panel": "DGE1",
+        "policy": "无损 A",
+        "policy_source": "device"
+      }
+    },
+    "LNK-0003": {
+      "speed_gbps": 400,
+      "kind": "access",
+      "a": {
+        "device": "pod_1_endpoint_2",
+        "interface": "NIC1",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_1",
+        "interface": "Ethernet4",
+        "panel": "DGE2",
+        "policy": "无损 B",
+        "policy_source": "access"
+      }
+    },
+    "LNK-0004": {
+      "speed_gbps": 400,
+      "kind": "access",
+      "a": {
+        "device": "pod_1_endpoint_2",
+        "interface": "NIC2",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_2",
+        "interface": "Ethernet4",
+        "panel": "DGE2",
+        "policy": "无损 A",
+        "policy_source": "device"
+      }
+    },
+    "LNK-0005": {
+      "speed_gbps": 400,
+      "kind": "access",
+      "a": {
+        "device": "pod_1_endpoint_3",
+        "interface": "NIC1",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_1",
+        "interface": "Ethernet8",
+        "panel": "DGE3",
+        "policy": "无损 B",
+        "policy_source": "access"
+      }
+    },
+    "LNK-0006": {
+      "speed_gbps": 400,
+      "kind": "access",
+      "a": {
+        "device": "pod_1_endpoint_3",
+        "interface": "NIC2",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_2",
+        "interface": "Ethernet8",
+        "panel": "DGE3",
+        "policy": "无损 A",
+        "policy_source": "device"
+      }
+    },
+    "LNK-0007": {
+      "speed_gbps": 400,
+      "kind": "access",
+      "a": {
+        "device": "pod_1_endpoint_4",
+        "interface": "NIC1",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_1",
+        "interface": "Ethernet12",
+        "panel": "DGE4",
+        "policy": "无损 B",
+        "policy_source": "access"
+      }
+    },
+    "LNK-0008": {
+      "speed_gbps": 400,
+      "kind": "access",
+      "a": {
+        "device": "pod_1_endpoint_4",
+        "interface": "NIC2",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_2",
+        "interface": "Ethernet12",
+        "panel": "DGE4",
+        "policy": "无损 A",
+        "policy_source": "device"
+      }
+    },
+    "LNK-0009": {
+      "speed_gbps": 400,
+      "kind": "fabric",
+      "a": {
+        "device": "pod_1_leaf_1",
+        "interface": "Ethernet16",
+        "panel": "DGE5",
+        "policy": "无损 A",
+        "policy_source": "device"
+      },
+      "z": {
+        "device": "spine_1",
+        "interface": "Ethernet0",
+        "panel": "DGE1",
+        "policy": "无损 A",
+        "policy_source": "device"
+      },
+      "bgp": {
+        "a_ip": "192.0.2.0/31",
+        "z_ip": "192.0.2.1/31",
+        "admin_status": "up"
+      }
+    },
+    "LNK-0010": {
+      "speed_gbps": 400,
+      "kind": "fabric",
+      "a": {
+        "device": "pod_1_leaf_1",
+        "interface": "Ethernet20",
+        "panel": "DGE6",
+        "policy": "无损 A",
+        "policy_source": "device"
+      },
+      "z": {
+        "device": "spine_2",
+        "interface": "Ethernet0",
+        "panel": "DGE1",
+        "policy": "无损 A",
+        "policy_source": "device"
+      },
+      "bgp": {
+        "a_ip": "192.0.2.2/31",
+        "z_ip": "192.0.2.3/31",
+        "admin_status": "up"
+      }
+    },
+    "LNK-0011": {
+      "speed_gbps": 400,
+      "kind": "fabric",
+      "a": {
+        "device": "pod_1_leaf_2",
+        "interface": "Ethernet16",
+        "panel": "DGE5",
+        "policy": "无损 A",
+        "policy_source": "device"
+      },
+      "z": {
+        "device": "spine_1",
+        "interface": "Ethernet4",
+        "panel": "DGE2",
+        "policy": "无损 A",
+        "policy_source": "device"
+      },
+      "bgp": {
+        "a_ip": "192.0.2.4/31",
+        "z_ip": "192.0.2.5/31",
+        "admin_status": "up"
+      }
+    },
+    "LNK-0012": {
+      "speed_gbps": 400,
+      "kind": "fabric",
+      "a": {
+        "device": "pod_1_leaf_2",
+        "interface": "Ethernet20",
+        "panel": "DGE6",
+        "policy": "无损 A",
+        "policy_source": "device"
+      },
+      "z": {
+        "device": "spine_2",
+        "interface": "Ethernet4",
+        "panel": "DGE2",
+        "policy": "无损 A",
+        "policy_source": "device"
+      },
+      "bgp": {
+        "a_ip": "192.0.2.6/31",
+        "z_ip": "192.0.2.7/31",
+        "admin_status": "up"
+      }
+    }
+  },
+  "policies": {
+    "无损 A": 3,
+    "无损 B": 5
+  },
+  "overrides": [
+    {
+      "sheet": "设备",
+      "key": "pod_1_leaf_1",
+      "field": "服务器接入口",
+      "initial": "继承",
+      "value": "无损 B",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "QoS",
+      "key": "无损 B",
+      "field": "PFC 优先级",
+      "initial": 4,
+      "value": 5,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "QoS",
+      "key": "无损 B",
+      "field": "分类映射",
+      "initial": "仅PFC",
+      "value": "DSCP分组",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "策略对象名",
+      "initial": "",
+      "value": "LabECN",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "ECN 模式",
+      "initial": "",
+      "value": "ecn_all",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "WRED 开启",
+      "initial": "",
+      "value": "开启",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "权重",
+      "initial": "",
+      "value": 0,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "绿下限 (B)",
+      "initial": "",
+      "value": 1270000,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "绿上限 (B)",
+      "initial": "",
+      "value": 10160000,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "绿丢弃概率 (%)",
+      "initial": "",
+      "value": 20,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "黄下限 (B)",
+      "initial": "",
+      "value": 1270000,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "黄上限 (B)",
+      "initial": "",
+      "value": 10160000,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "黄丢弃概率 (%)",
+      "initial": "",
+      "value": 100,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "红下限 (B)",
+      "initial": "",
+      "value": 1270000,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "红上限 (B)",
+      "initial": "",
+      "value": 10160000,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "ECN-WRED",
+      "key": "无损 B · Q5",
+      "field": "红丢弃概率 (%)",
+      "initial": "",
+      "value": 100,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Scheduler",
+      "key": "无损 B · Q5",
+      "field": "调度器名",
+      "initial": "",
+      "value": "LabQ5",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Scheduler",
+      "key": "无损 B · Q5",
+      "field": "调度类型",
+      "initial": "",
+      "value": "DWRR",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Scheduler",
+      "key": "无损 B · Q5",
+      "field": "权重",
+      "initial": "",
+      "value": 90,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Scheduler",
+      "key": "无损 B · Q6",
+      "field": "调度器名",
+      "initial": "",
+      "value": "LabQ6",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Scheduler",
+      "key": "无损 B · Q6",
+      "field": "调度类型",
+      "initial": "",
+      "value": "STRICT",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Buffer-PG",
+      "key": "无损 B · PG5",
+      "field": "缓存配置名",
+      "initial": "",
+      "value": "LabPG5",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Buffer-PG",
+      "key": "无损 B · PG5",
+      "field": "动态阈值",
+      "initial": "",
+      "value": 7,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Buffer-PG",
+      "key": "无损 B · PG5",
+      "field": "最小保障 (B)",
+      "initial": "",
+      "value": 16384,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Buffer-PG",
+      "key": "无损 B · PG5",
+      "field": "Headroom (B)",
+      "initial": "",
+      "value": 327680,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "Buffer-PG",
+      "key": "无损 B · PG5",
+      "field": "XON 偏移 (B)",
+      "initial": "",
+      "value": 49152,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "PFC-WD",
+      "key": "无损 B",
+      "field": "动作",
+      "initial": "",
+      "value": "drop",
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "PFC-WD",
+      "key": "无损 B",
+      "field": "检测 (ms)",
+      "initial": "",
+      "value": 500,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    },
+    {
+      "sheet": "PFC-WD",
+      "key": "无损 B",
+      "field": "恢复 (ms)",
+      "initial": "",
+      "value": 1000,
+      "source": "WORKBOOK_OVERRIDE",
+      "status": "NEEDS_REVIEW"
+    }
+  ],
+  "source_rules": {
+    "links": "topology + NWS8420 profile",
+    "initial": "fabric.options + planner defaults",
+    "overrides": "normalized changes relative to initial grid, not approval"
+  },
+  "classify_profiles": [
+    "无损 B"
+  ],
+  "advanced_qos": {
+    "ECN-WRED": {
+      "无损 B · Q5": {
+        "profile": "LabECN",
+        "ecn": "ecn_all",
+        "wred_enable": "开启",
+        "weight": 0,
+        "green_min_threshold": 1270000,
+        "green_max_threshold": 10160000,
+        "green_drop_probability": 20,
+        "yellow_min_threshold": 1270000,
+        "yellow_max_threshold": 10160000,
+        "yellow_drop_probability": 100,
+        "red_min_threshold": 1270000,
+        "red_max_threshold": 10160000,
+        "red_drop_probability": 100
+      }
+    },
+    "Scheduler": {
+      "无损 B · Q5": {
+        "profile": "LabQ5",
+        "type": "DWRR",
+        "weight": 90
+      },
+      "无损 B · Q6": {
+        "profile": "LabQ6",
+        "type": "STRICT"
+      }
+    },
+    "Buffer-PG": {
+      "无损 B · PG5": {
+        "profile": "LabPG5",
+        "dynamic_th": 7,
+        "min_size": 16384,
+        "size": 327680,
+        "xon_offset": 49152
+      }
+    },
+    "PFC-WD": {
+      "无损 B": {
+        "action": "drop",
+        "detection_time": 500,
+        "restoration_time": 1000
+      }
+    }
+  }
+}

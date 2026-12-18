@@ -1,0 +1,243 @@
+---
+# READ-ONLY preflight. No config, image, bootloader, reboot or interface writes.
+- name: SONiC read-only change preflight
+  hosts: all
+  gather_facts: false
+  become: true
+  serial: 1
+  any_errors_fatal: true
+  vars:
+    preflight_report_dir: "{{ playbook_dir }}/artifacts/preflight"
+  tasks:
+    - name: "1. Collect hostname"
+      ansible.builtin.command: hostname
+      register: r_hostname
+      changed_when: false
+
+    - name: "2. Collect SONiC version (serial redacted before local archive)"
+      ansible.builtin.command: show version
+      register: r_version
+      changed_when: false
+
+    - name: "3. Collect installed image list"
+      ansible.builtin.command: sonic-installer list
+      register: r_images
+      changed_when: false
+
+    - name: "4. Check selected next-image path (not a bootability test)"
+      ansible.builtin.command: sonic-installer verify-next-image
+      register: r_next_image
+      changed_when: false
+      failed_when: false
+
+    - name: "5. List ConfigDB checkpoints"
+      ansible.builtin.command: config list-checkpoints
+      register: r_checkpoints
+      changed_when: false
+      failed_when: false
+
+    - name: "6. Check /host free space"
+      ansible.builtin.command: df -h /host
+      register: r_disk
+      changed_when: false
+
+    - name: "7. Collect container state"
+      ansible.builtin.command: docker ps
+      register: r_docker
+      changed_when: false
+      failed_when: false
+
+    - name: "8. Collect interface status"
+      ansible.builtin.command: show interfaces status
+      register: r_interfaces
+      changed_when: false
+      failed_when: false
+
+    - name: "9. Collect BGP summary"
+      ansible.builtin.command: show bgp summary
+      register: r_bgp
+      changed_when: false
+      failed_when: false
+
+    - name: "10. Collect reboot cause"
+      ansible.builtin.command: show reboot-cause
+      register: r_reboot_cause
+      changed_when: false
+      failed_when: false
+
+    - name: "11. Collect config-setup service enabled state"
+      ansible.builtin.command: systemctl is-enabled config-setup.service
+      register: r_config_setup_enabled
+      changed_when: false
+      failed_when: false
+
+    - name: "12. Collect config-setup service active state"
+      ansible.builtin.command: systemctl is-active config-setup.service
+      register: r_config_setup_active
+      changed_when: false
+      failed_when: false
+
+    - name: "13. Collect config-setup service result and exit status"
+      ansible.builtin.command:
+        argv:
+          - systemctl
+          - show
+          - config-setup.service
+          - -p
+          - ActiveState
+          - -p
+          - SubState
+          - -p
+          - Result
+          - -p
+          - ExecMainStatus
+          - -p
+          - ExecMainStartTimestamp
+      register: r_config_setup_result
+      changed_when: false
+      failed_when: false
+
+    - name: "14. Inspect migration paths (metadata only)"
+      ansible.builtin.command:
+        argv:
+          - ls
+          - -ld
+          - /host/old_config
+          - /etc/sonic/old_config
+          - /tmp/pending_config_migration
+          - /etc/config-setup/config-migration-pre-hooks.d
+          - /etc/config-setup/config-migration-post-hooks.d
+      register: r_migration_paths
+      changed_when: false
+      failed_when: false
+
+    - name: "15. Hash migration scripts and service unit (no file contents)"
+      ansible.builtin.command:
+        argv:
+          - sha256sum
+          - /usr/bin/config-setup
+          - /etc/rc.local
+          - /lib/systemd/system/config-setup.service
+      register: r_migration_hashes
+      changed_when: false
+      failed_when: false
+
+    - name: "16. List migration hook filenames only"
+      ansible.builtin.command:
+        argv:
+          - find
+          - /etc/config-setup
+          - -maxdepth
+          - "2"
+          - -type
+          - f
+          - -printf
+          - "%P "
+      register: r_hook_names
+      changed_when: false
+      failed_when: false
+
+    - name: "17. Collect GRUB environment variables (read-only)"
+      ansible.builtin.command: grub-editenv /host/grub/grubenv list
+      register: r_grubenv
+      changed_when: false
+      failed_when: false
+
+    - name: "18. Collect GRUB menu entry names only"
+      ansible.builtin.command:
+        argv:
+          - grep
+          - -E
+          - "^menuentry "
+          - /host/grub/grub.cfg
+      register: r_grub_menu
+      changed_when: false
+      failed_when: false
+
+    - name: "19. Hash GRUB config and environment block"
+      ansible.builtin.command:
+        argv:
+          - sha256sum
+          - /host/grub/grub.cfg
+          - /host/grub/grubenv
+      register: r_grub_hashes
+      changed_when: false
+      failed_when: false
+
+    - name: "20. Identify /etc/sonic overlay backing path"
+      ansible.builtin.command:
+        argv:
+          - findmnt
+          - -T
+          - /etc/sonic
+          - -o
+          - TARGET,SOURCE,FSTYPE,OPTIONS
+      register: r_sonic_mount
+      changed_when: false
+      failed_when: false
+
+    - name: "21. Check GRUB helper command availability"
+      ansible.builtin.shell: "for c in grub-editenv grub-set-default grub-reboot; do command -v \"$c\" || true; done"
+      register: r_grub_tools
+      changed_when: false
+      failed_when: false
+
+    - name: "22. Validate GRUB configuration syntax (read-only)"
+      ansible.builtin.command: grub-script-check /host/grub/grub.cfg
+      register: r_grub_syntax
+      changed_when: false
+      failed_when: false
+
+    - name: "23. Inventory per-image ConfigDB files (metadata only)"
+      ansible.builtin.shell: >-
+        find /host/image-*/rw/etc/sonic -maxdepth 1 -type f
+        \( -name config_db.json -o -name config_mgmt_db.json -o -name sonic-environment \)
+        -printf '%p %s bytes\n' 2>/dev/null || true
+      register: r_image_config_layers
+      changed_when: false
+      failed_when: false
+
+    - name: "24. Build sanitized report object"
+      ansible.builtin.set_fact:
+        preflight_result:
+          captured_at: "{{ lookup('pipe', 'date -Iseconds') }}"
+          inventory_hostname: "{{ inventory_hostname }}"
+          management_address: "{{ ansible_host | default('not-set') }}"
+          hostname: "{{ r_hostname.stdout | default('') }}"
+          required_checks_ok: "{{ r_hostname.rc == 0 and r_version.rc == 0 and r_images.rc == 0 and r_disk.rc == 0 }}"
+          show_version: "{{ r_version.stdout | default('') | regex_replace('(?im)^Serial Number:.*$', 'Serial Number: [REDACTED]') | regex_replace('(?im)^Model Number:.*$', 'Model Number: [REDACTED]') }}"
+          installed_images: "{{ r_images.stdout | default('') }}"
+          next_image_path_check:
+            rc: "{{ r_next_image.rc | default(999) }}"
+            output: "{{ r_next_image.stdout | default('') }}"
+            interpretation: "Only a limited path/existence check on this GRUB implementation; not a kernel, service or dataplane boot test."
+          config_checkpoints: "{{ r_checkpoints.stdout | default('') }}"
+          host_disk: "{{ r_disk.stdout | default('') }}"
+          containers: "{{ r_docker.stdout | default('') }}"
+          interfaces: "{{ r_interfaces.stdout | default('') }}"
+          bgp_summary: "{{ r_bgp.stdout | default('') }}"
+          reboot_cause: "{{ r_reboot_cause.stdout | default('') }}"
+          config_setup_enabled: "{{ r_config_setup_enabled.stdout | default('') }}"
+          config_setup_active: "{{ r_config_setup_active.stdout | default('') }}"
+          config_setup_result: "{{ r_config_setup_result.stdout | default('') }}"
+          migration_paths_metadata: "{{ r_migration_paths.stdout | default('') }}"
+          migration_paths_errors: "{{ r_migration_paths.stderr | default('') }}"
+          migration_script_hashes: "{{ r_migration_hashes.stdout | default('') }}"
+          migration_hook_filenames: "{{ r_hook_names.stdout | default('') }}"
+          migration_hook_scan_errors: "{{ r_hook_names.stderr | default('') }}"
+          grubenv: "{{ r_grubenv.stdout | default('') }}"
+          grub_menu_entries: "{{ r_grub_menu.stdout | default('') }}"
+          grub_hashes: "{{ r_grub_hashes.stdout | default('') }}"
+          etc_sonic_mount: "{{ r_sonic_mount.stdout | default('') }}"
+          grub_helper_commands: "{{ r_grub_tools.stdout | default('') }}"
+          grub_syntax_check_rc: "{{ r_grub_syntax.rc | default(999) }}"
+          grub_syntax_check_stderr: "{{ r_grub_syntax.stderr | default('') }}"
+          per_image_config_layer_metadata: "{{ r_image_config_layers.stdout | default('') }}"
+
+    - name: "25. Write sanitized report to controller only"
+      ansible.builtin.copy:
+        dest: "{{ preflight_report_dir }}/{{ inventory_hostname }}.json"
+        content: "{{ preflight_result | to_nice_json }}"
+        mode: "0600"
+      delegate_to: localhost
+      become: false

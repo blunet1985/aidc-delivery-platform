@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+SourceCode/out/
+SourceCode/runs/
+SourceCode/runtime_state/
+*.log
+.DS_Store
+Thumbs.db

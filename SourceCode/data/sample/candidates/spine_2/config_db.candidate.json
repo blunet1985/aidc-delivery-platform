@@ -1,0 +1,70 @@
+{
+  "PORT": {
+    "Ethernet0": {
+      "alias": "DGE1",
+      "lanes": "17,18,19,20",
+      "speed": "400000",
+      "fec": "rs",
+      "index": 1,
+      "subport": 0
+    },
+    "Ethernet4": {
+      "alias": "DGE2",
+      "lanes": "21,22,23,24",
+      "speed": "400000",
+      "fec": "rs",
+      "index": 2,
+      "subport": 0
+    }
+  },
+  "DEVICE_METADATA": {
+    "localhost": {
+      "hostname": "spine_2"
+    }
+  },
+  "BGP_GLOBALS": {
+    "default": {
+      "local_asn": "65004",
+      "router_id": "192.0.2.3"
+    }
+  },
+  "BGP_GLOBALS_AF": {
+    "default|ipv4-unicast": {}
+  },
+  "INTERFACE": {
+    "Ethernet0|192.0.2.3/31": {},
+    "Ethernet4|192.0.2.7/31": {},
+    "Ethernet0": {},
+    "Ethernet4": {}
+  },
+  "BGP_NEIGHBOR": {
+    "default|192.0.2.2": {
+      "asn": "65001",
+      "peer_type": "external",
+      "local_addr": "192.0.2.3",
+      "admin_status": "up"
+    },
+    "default|192.0.2.6": {
+      "asn": "65002",
+      "peer_type": "external",
+      "local_addr": "192.0.2.7",
+      "admin_status": "up"
+    }
+  },
+  "BGP_NEIGHBOR_AF": {
+    "default|192.0.2.2|ipv4-unicast": {
+      "admin_status": "up"
+    },
+    "default|192.0.2.6|ipv4-unicast": {
+      "admin_status": "up"
+    }
+  },
+  "PORT_QOS_MAP": {
+    "Ethernet0": {
+      "pfc_enable": "3"
+    },
+    "Ethernet4": {
+      "pfc_enable": "3"
+    }
+  }
+}

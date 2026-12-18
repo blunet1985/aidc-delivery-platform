@@ -1,0 +1,953 @@
+{
+  "contract_version": "3.0-p0.1",
+  "run_id": "p0a-20261218T023113Z-575407485de2",
+  "project_id": "AIDC_QoS_13",
+  "revision": 2,
+  "bundle_sha256": "bbbb89adc00843b17d52aeae7f943530491413b878ee2893c5ebb4b4ea7cf2ab",
+  "intent_sha256": "57321aaaf7859060788db8d0a687ba3b073bf8ff3f092c897910c74209d54f5c",
+  "mapping_sha256": "b8f8053f12dc6cc87af9eaad2b95eae9c5e6cecb70f712c1dc24e89d60e3c72b",
+  "profile_sha256": "8776d06371955cbec2a02c0f71819e5646c41d6b3ac9fd7336b4898634233977",
+  "design_check": "PASS",
+  "preflight": "BLOCKED",
+  "deployable": false,
+  "counts": {
+    "switches": 4,
+    "servers": 4,
+    "access_links": 8,
+    "fabric_links": 4,
+    "switch_ports": 16,
+    "bgp_neighbors": 8,
+    "pfc_by_priority": {
+      "3": 12,
+      "4": 4
+    },
+    "pfc_5_ports": 0,
+    "pfc_3_ports": 12
+  },
+  "pfc_summary": {
+    "by_priority": {
+      "3": [
+        "pod_1_leaf_1:Ethernet16",
+        "pod_1_leaf_1:Ethernet20",
+        "pod_1_leaf_2:Ethernet0",
+        "pod_1_leaf_2:Ethernet4",
+        "pod_1_leaf_2:Ethernet8",
+        "pod_1_leaf_2:Ethernet12",
+        "pod_1_leaf_2:Ethernet16",
+        "pod_1_leaf_2:Ethernet20",
+        "spine_1:Ethernet0",
+        "spine_1:Ethernet4",
+        "spine_2:Ethernet0",
+        "spine_2:Ethernet4"
+      ],
+      "4": [
+        "pod_1_leaf_1:Ethernet0",
+        "pod_1_leaf_1:Ethernet4",
+        "pod_1_leaf_1:Ethernet8",
+        "pod_1_leaf_1:Ethernet12"
+      ]
+    },
+    "pfc_5_ports": [],
+    "pfc_3_ports": [
+      "pod_1_leaf_1:Ethernet16",
+      "pod_1_leaf_1:Ethernet20",
+      "pod_1_leaf_2:Ethernet0",
+      "pod_1_leaf_2:Ethernet4",
+      "pod_1_leaf_2:Ethernet8",
+      "pod_1_leaf_2:Ethernet12",
+      "pod_1_leaf_2:Ethernet16",
+      "pod_1_leaf_2:Ethernet20",
+      "spine_1:Ethernet0",
+      "spine_1:Ethernet4",
+      "spine_2:Ethernet0",
+      "spine_2:Ethernet4"
+    ]
+  },
+  "reference_mode_diffs": [
+    {
+      "link_id": "LNK-0001",
+      "side": "z",
+      "device_id": "pod_1_leaf_1",
+      "panel_port": "DGE1",
+      "sonic_port": "Ethernet0",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "2x200G",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": false,
+      "action_required": "VERIFY_ON_SITE_BEFORE_BINDING",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0002",
+      "side": "z",
+      "device_id": "pod_1_leaf_2",
+      "panel_port": "DGE1",
+      "sonic_port": "Ethernet0",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "2x200G",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": false,
+      "action_required": "VERIFY_ON_SITE_BEFORE_BINDING",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0003",
+      "side": "z",
+      "device_id": "pod_1_leaf_1",
+      "panel_port": "DGE2",
+      "sonic_port": "Ethernet4",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "2x200G",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": false,
+      "action_required": "VERIFY_ON_SITE_BEFORE_BINDING",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0004",
+      "side": "z",
+      "device_id": "pod_1_leaf_2",
+      "panel_port": "DGE2",
+      "sonic_port": "Ethernet4",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "2x200G",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": false,
+      "action_required": "VERIFY_ON_SITE_BEFORE_BINDING",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0009",
+      "side": "z",
+      "device_id": "spine_1",
+      "panel_port": "DGE1",
+      "sonic_port": "Ethernet0",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "2x200G",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": false,
+      "action_required": "VERIFY_ON_SITE_BEFORE_BINDING",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0010",
+      "side": "z",
+      "device_id": "spine_2",
+      "panel_port": "DGE1",
+      "sonic_port": "Ethernet0",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "2x200G",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": false,
+      "action_required": "VERIFY_ON_SITE_BEFORE_BINDING",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0011",
+      "side": "z",
+      "device_id": "spine_1",
+      "panel_port": "DGE2",
+      "sonic_port": "Ethernet4",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "2x200G",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": false,
+      "action_required": "VERIFY_ON_SITE_BEFORE_BINDING",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0012",
+      "side": "z",
+      "device_id": "spine_2",
+      "panel_port": "DGE2",
+      "sonic_port": "Ethernet4",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "2x200G",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": false,
+      "action_required": "VERIFY_ON_SITE_BEFORE_BINDING",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    }
+  ],
+  "blockers": [
+    "OFFLINE_REVIEW",
+    "NO_PHYSICAL_BINDINGS",
+    "NO_LIVE_BASELINES"
+  ],
+  "warnings": [
+    "SERVER_NIC_UNCONFIRMED",
+    "REFERENCE_MODE_DIFF"
+  ],
+  "devices": [
+    {
+      "device_id": "pod_1_leaf_1",
+      "role": "leaf",
+      "asn": 65001,
+      "candidate_path": "candidates/pod_1_leaf_1/config_db.candidate.json",
+      "candidate_sha256": "61bd1b24d2ddcb33eac628e5ee82e9f6484422855b7a06fee0bbf021b1a3051e",
+      "switch_port_count": 6,
+      "ports": [
+        {
+          "interface": "Ethernet0",
+          "panel": "DGE1",
+          "kind": "access",
+          "link_id": "LNK-0001",
+          "policy": "无损 B",
+          "pfc_priority": "4",
+          "reference_mode_diff": true
+        },
+        {
+          "interface": "Ethernet4",
+          "panel": "DGE2",
+          "kind": "access",
+          "link_id": "LNK-0003",
+          "policy": "无损 B",
+          "pfc_priority": "4",
+          "reference_mode_diff": true
+        },
+        {
+          "interface": "Ethernet8",
+          "panel": "DGE3",
+          "kind": "access",
+          "link_id": "LNK-0005",
+          "policy": "无损 B",
+          "pfc_priority": "4",
+          "reference_mode_diff": false
+        },
+        {
+          "interface": "Ethernet12",
+          "panel": "DGE4",
+          "kind": "access",
+          "link_id": "LNK-0007",
+          "policy": "无损 B",
+          "pfc_priority": "4",
+          "reference_mode_diff": false
+        },
+        {
+          "interface": "Ethernet16",
+          "panel": "DGE5",
+          "kind": "fabric",
+          "link_id": "LNK-0009",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": false
+        },
+        {
+          "interface": "Ethernet20",
+          "panel": "DGE6",
+          "kind": "fabric",
+          "link_id": "LNK-0010",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": false
+        }
+      ],
+      "bgp_neighbors": [
+        {
+          "link_id": "LNK-0009",
+          "local_addr": "192.0.2.0",
+          "peer_addr": "192.0.2.1",
+          "peer_device": "spine_1",
+          "peer_asn": "65003",
+          "peer_type": "external",
+          "admin_status": "up"
+        },
+        {
+          "link_id": "LNK-0010",
+          "local_addr": "192.0.2.2",
+          "peer_addr": "192.0.2.3",
+          "peer_device": "spine_2",
+          "peer_asn": "65004",
+          "peer_type": "external",
+          "admin_status": "up"
+        }
+      ],
+      "protected_fields": [
+        {
+          "table": "DEVICE_METADATA",
+          "key": "localhost.hostname",
+          "candidate_value": "pod_1_leaf_1",
+          "ownership": "DEFAULT_PROTECTED_SEPARATE_APPROVAL",
+          "action": "EXCLUDED_FROM_DEFAULT_PATCH_REQUIRES_EXPLICIT_HOSTNAME_APPROVAL"
+        }
+      ],
+      "policy_diffs": [
+        {
+          "device_default_policy": "无损 A",
+          "access_policy_override": "无损 B",
+          "fabric_policy_override": "继承",
+          "overridden_policy_ports": [
+            "Ethernet0",
+            "Ethernet4",
+            "Ethernet8",
+            "Ethernet12"
+          ],
+          "default_policy_ports": [
+            "Ethernet16",
+            "Ethernet20"
+          ]
+        }
+      ],
+      "reference_mode_diff_count": 2
+    },
+    {
+      "device_id": "pod_1_leaf_2",
+      "role": "leaf",
+      "asn": 65002,
+      "candidate_path": "candidates/pod_1_leaf_2/config_db.candidate.json",
+      "candidate_sha256": "e72103605b9628130991bdce4fa0effe5b204b7ca160dfa4e4c0dacc77af278a",
+      "switch_port_count": 6,
+      "ports": [
+        {
+          "interface": "Ethernet0",
+          "panel": "DGE1",
+          "kind": "access",
+          "link_id": "LNK-0002",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": true
+        },
+        {
+          "interface": "Ethernet4",
+          "panel": "DGE2",
+          "kind": "access",
+          "link_id": "LNK-0004",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": true
+        },
+        {
+          "interface": "Ethernet8",
+          "panel": "DGE3",
+          "kind": "access",
+          "link_id": "LNK-0006",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": false
+        },
+        {
+          "interface": "Ethernet12",
+          "panel": "DGE4",
+          "kind": "access",
+          "link_id": "LNK-0008",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": false
+        },
+        {
+          "interface": "Ethernet16",
+          "panel": "DGE5",
+          "kind": "fabric",
+          "link_id": "LNK-0011",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": false
+        },
+        {
+          "interface": "Ethernet20",
+          "panel": "DGE6",
+          "kind": "fabric",
+          "link_id": "LNK-0012",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": false
+        }
+      ],
+      "bgp_neighbors": [
+        {
+          "link_id": "LNK-0011",
+          "local_addr": "192.0.2.4",
+          "peer_addr": "192.0.2.5",
+          "peer_device": "spine_1",
+          "peer_asn": "65003",
+          "peer_type": "external",
+          "admin_status": "up"
+        },
+        {
+          "link_id": "LNK-0012",
+          "local_addr": "192.0.2.6",
+          "peer_addr": "192.0.2.7",
+          "peer_device": "spine_2",
+          "peer_asn": "65004",
+          "peer_type": "external",
+          "admin_status": "up"
+        }
+      ],
+      "protected_fields": [
+        {
+          "table": "DEVICE_METADATA",
+          "key": "localhost.hostname",
+          "candidate_value": "pod_1_leaf_2",
+          "ownership": "DEFAULT_PROTECTED_SEPARATE_APPROVAL",
+          "action": "EXCLUDED_FROM_DEFAULT_PATCH_REQUIRES_EXPLICIT_HOSTNAME_APPROVAL"
+        }
+      ],
+      "policy_diffs": [],
+      "reference_mode_diff_count": 2
+    },
+    {
+      "device_id": "spine_1",
+      "role": "spine",
+      "asn": 65003,
+      "candidate_path": "candidates/spine_1/config_db.candidate.json",
+      "candidate_sha256": "83ddbee5c584c9af2cb6badede069d9771260f4ce641c44d2abffe9ec1f71c08",
+      "switch_port_count": 2,
+      "ports": [
+        {
+          "interface": "Ethernet0",
+          "panel": "DGE1",
+          "kind": "fabric",
+          "link_id": "LNK-0009",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": true
+        },
+        {
+          "interface": "Ethernet4",
+          "panel": "DGE2",
+          "kind": "fabric",
+          "link_id": "LNK-0011",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": true
+        }
+      ],
+      "bgp_neighbors": [
+        {
+          "link_id": "LNK-0009",
+          "local_addr": "192.0.2.1",
+          "peer_addr": "192.0.2.0",
+          "peer_device": "pod_1_leaf_1",
+          "peer_asn": "65001",
+          "peer_type": "external",
+          "admin_status": "up"
+        },
+        {
+          "link_id": "LNK-0011",
+          "local_addr": "192.0.2.5",
+          "peer_addr": "192.0.2.4",
+          "peer_device": "pod_1_leaf_2",
+          "peer_asn": "65002",
+          "peer_type": "external",
+          "admin_status": "up"
+        }
+      ],
+      "protected_fields": [
+        {
+          "table": "DEVICE_METADATA",
+          "key": "localhost.hostname",
+          "candidate_value": "spine_1",
+          "ownership": "DEFAULT_PROTECTED_SEPARATE_APPROVAL",
+          "action": "EXCLUDED_FROM_DEFAULT_PATCH_REQUIRES_EXPLICIT_HOSTNAME_APPROVAL"
+        }
+      ],
+      "policy_diffs": [],
+      "reference_mode_diff_count": 2
+    },
+    {
+      "device_id": "spine_2",
+      "role": "spine",
+      "asn": 65004,
+      "candidate_path": "candidates/spine_2/config_db.candidate.json",
+      "candidate_sha256": "383f7513637fd1ee98d3656b55aa4981afe28f63bcb512ccdd7ef405425a72c3",
+      "switch_port_count": 2,
+      "ports": [
+        {
+          "interface": "Ethernet0",
+          "panel": "DGE1",
+          "kind": "fabric",
+          "link_id": "LNK-0010",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": true
+        },
+        {
+          "interface": "Ethernet4",
+          "panel": "DGE2",
+          "kind": "fabric",
+          "link_id": "LNK-0012",
+          "policy": "无损 A",
+          "pfc_priority": "3",
+          "reference_mode_diff": true
+        }
+      ],
+      "bgp_neighbors": [
+        {
+          "link_id": "LNK-0010",
+          "local_addr": "192.0.2.3",
+          "peer_addr": "192.0.2.2",
+          "peer_device": "pod_1_leaf_1",
+          "peer_asn": "65001",
+          "peer_type": "external",
+          "admin_status": "up"
+        },
+        {
+          "link_id": "LNK-0012",
+          "local_addr": "192.0.2.7",
+          "peer_addr": "192.0.2.6",
+          "peer_device": "pod_1_leaf_2",
+          "peer_asn": "65002",
+          "peer_type": "external",
+          "admin_status": "up"
+        }
+      ],
+      "protected_fields": [
+        {
+          "table": "DEVICE_METADATA",
+          "key": "localhost.hostname",
+          "candidate_value": "spine_2",
+          "ownership": "DEFAULT_PROTECTED_SEPARATE_APPROVAL",
+          "action": "EXCLUDED_FROM_DEFAULT_PATCH_REQUIRES_EXPLICIT_HOSTNAME_APPROVAL"
+        }
+      ],
+      "policy_diffs": [],
+      "reference_mode_diff_count": 2
+    }
+  ],
+  "links": [
+    {
+      "link_id": "LNK-0001",
+      "kind": "access",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_endpoint_1",
+        "role": "server",
+        "interface": "NIC1",
+        "nic_slot": "NIC1",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_1",
+        "role": "leaf",
+        "interface": "Ethernet0",
+        "panel": "DGE1",
+        "policy": "无损 B",
+        "expected_pfc": "4",
+        "reference_mode_diff": true
+      },
+      "vlan": {
+        "vlan_id": 100,
+        "vlan_name": "Vlan100",
+        "tagging_mode": "untagged"
+      },
+      "bgp": null,
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0002",
+      "kind": "access",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_endpoint_1",
+        "role": "server",
+        "interface": "NIC2",
+        "nic_slot": "NIC2",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_2",
+        "role": "leaf",
+        "interface": "Ethernet0",
+        "panel": "DGE1",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": true
+      },
+      "vlan": {
+        "vlan_id": 100,
+        "vlan_name": "Vlan100",
+        "tagging_mode": "untagged"
+      },
+      "bgp": null,
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0003",
+      "kind": "access",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_endpoint_2",
+        "role": "server",
+        "interface": "NIC1",
+        "nic_slot": "NIC1",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_1",
+        "role": "leaf",
+        "interface": "Ethernet4",
+        "panel": "DGE2",
+        "policy": "无损 B",
+        "expected_pfc": "4",
+        "reference_mode_diff": true
+      },
+      "vlan": {
+        "vlan_id": 100,
+        "vlan_name": "Vlan100",
+        "tagging_mode": "untagged"
+      },
+      "bgp": null,
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0004",
+      "kind": "access",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_endpoint_2",
+        "role": "server",
+        "interface": "NIC2",
+        "nic_slot": "NIC2",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_2",
+        "role": "leaf",
+        "interface": "Ethernet4",
+        "panel": "DGE2",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": true
+      },
+      "vlan": {
+        "vlan_id": 100,
+        "vlan_name": "Vlan100",
+        "tagging_mode": "untagged"
+      },
+      "bgp": null,
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0005",
+      "kind": "access",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_endpoint_3",
+        "role": "server",
+        "interface": "NIC1",
+        "nic_slot": "NIC1",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_1",
+        "role": "leaf",
+        "interface": "Ethernet8",
+        "panel": "DGE3",
+        "policy": "无损 B",
+        "expected_pfc": "4",
+        "reference_mode_diff": false
+      },
+      "vlan": {
+        "vlan_id": 100,
+        "vlan_name": "Vlan100",
+        "tagging_mode": "untagged"
+      },
+      "bgp": null,
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0006",
+      "kind": "access",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_endpoint_3",
+        "role": "server",
+        "interface": "NIC2",
+        "nic_slot": "NIC2",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_2",
+        "role": "leaf",
+        "interface": "Ethernet8",
+        "panel": "DGE3",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": false
+      },
+      "vlan": {
+        "vlan_id": 100,
+        "vlan_name": "Vlan100",
+        "tagging_mode": "untagged"
+      },
+      "bgp": null,
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0007",
+      "kind": "access",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_endpoint_4",
+        "role": "server",
+        "interface": "NIC1",
+        "nic_slot": "NIC1",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_1",
+        "role": "leaf",
+        "interface": "Ethernet12",
+        "panel": "DGE4",
+        "policy": "无损 B",
+        "expected_pfc": "4",
+        "reference_mode_diff": false
+      },
+      "vlan": {
+        "vlan_id": 100,
+        "vlan_name": "Vlan100",
+        "tagging_mode": "untagged"
+      },
+      "bgp": null,
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0008",
+      "kind": "access",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_endpoint_4",
+        "role": "server",
+        "interface": "NIC2",
+        "nic_slot": "NIC2",
+        "binding": "NEEDS_REVIEW"
+      },
+      "z": {
+        "device": "pod_1_leaf_2",
+        "role": "leaf",
+        "interface": "Ethernet12",
+        "panel": "DGE4",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": false
+      },
+      "vlan": {
+        "vlan_id": 100,
+        "vlan_name": "Vlan100",
+        "tagging_mode": "untagged"
+      },
+      "bgp": null,
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0009",
+      "kind": "fabric",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_leaf_1",
+        "role": "leaf",
+        "interface": "Ethernet16",
+        "panel": "DGE5",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": false
+      },
+      "z": {
+        "device": "spine_1",
+        "role": "spine",
+        "interface": "Ethernet0",
+        "panel": "DGE1",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": true
+      },
+      "vlan": null,
+      "bgp": {
+        "subnet": "192.0.2.0/31",
+        "a_ip": "192.0.2.0/31",
+        "z_ip": "192.0.2.1/31",
+        "a_asn": 65001,
+        "z_asn": 65003,
+        "admin_status": "up"
+      },
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0010",
+      "kind": "fabric",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_leaf_1",
+        "role": "leaf",
+        "interface": "Ethernet20",
+        "panel": "DGE6",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": false
+      },
+      "z": {
+        "device": "spine_2",
+        "role": "spine",
+        "interface": "Ethernet0",
+        "panel": "DGE1",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": true
+      },
+      "vlan": null,
+      "bgp": {
+        "subnet": "192.0.2.2/31",
+        "a_ip": "192.0.2.2/31",
+        "z_ip": "192.0.2.3/31",
+        "a_asn": 65001,
+        "z_asn": 65004,
+        "admin_status": "up"
+      },
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0011",
+      "kind": "fabric",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_leaf_2",
+        "role": "leaf",
+        "interface": "Ethernet16",
+        "panel": "DGE5",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": false
+      },
+      "z": {
+        "device": "spine_1",
+        "role": "spine",
+        "interface": "Ethernet4",
+        "panel": "DGE2",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": true
+      },
+      "vlan": null,
+      "bgp": {
+        "subnet": "192.0.2.4/31",
+        "a_ip": "192.0.2.4/31",
+        "z_ip": "192.0.2.5/31",
+        "a_asn": 65002,
+        "z_asn": 65003,
+        "admin_status": "up"
+      },
+      "check": "PASS"
+    },
+    {
+      "link_id": "LNK-0012",
+      "kind": "fabric",
+      "speed_gbps": 400,
+      "a": {
+        "device": "pod_1_leaf_2",
+        "role": "leaf",
+        "interface": "Ethernet20",
+        "panel": "DGE6",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": false
+      },
+      "z": {
+        "device": "spine_2",
+        "role": "spine",
+        "interface": "Ethernet4",
+        "panel": "DGE2",
+        "policy": "无损 A",
+        "expected_pfc": "3",
+        "reference_mode_diff": true
+      },
+      "vlan": null,
+      "bgp": {
+        "subnet": "192.0.2.6/31",
+        "a_ip": "192.0.2.6/31",
+        "z_ip": "192.0.2.7/31",
+        "a_asn": 65002,
+        "z_asn": 65004,
+        "admin_status": "up"
+      },
+      "check": "PASS"
+    }
+  ],
+  "evidence": [
+    {
+      "check_id": "G01",
+      "subject": "bundle_manifest_schema_workbook_projection_and_digests",
+      "status": "PASS",
+      "evidence_ref": "sample_reports/pass_B_only_PFC_report.json"
+    },
+    {
+      "check_id": "G02",
+      "subject": "topology_4sw_4srv_16ports",
+      "status": "PASS",
+      "evidence_ref": "sample_reports/pass_B_only_PFC_report.json"
+    },
+    {
+      "check_id": "G03",
+      "subject": "endpoints_vlans(100)_p2p31(4)_bgp(8)",
+      "status": "PASS",
+      "evidence_ref": "sample_reports/pass_B_only_PFC_report.json"
+    },
+    {
+      "check_id": "G04",
+      "subject": "qos_policy_graph(pfc3:12,pfc4:4)_and_protected_metadata",
+      "status": "PASS",
+      "evidence_ref": "sample_reports/pass_B_only_PFC_report.json"
+    },
+    {
+      "check_id": "G06",
+      "subject": "reference_breakout_diffs(8)_without_live_guess",
+      "status": "PASS",
+      "evidence_ref": "sample_reports/pass_B_only_PFC_report.json"
+    }
+  ]
+}

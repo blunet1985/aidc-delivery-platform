@@ -1,0 +1,37 @@
+{
+  "contract_version": "3.0-p0.1",
+  "run_id": "p0a-20261218T023113Z-19c03ba4308b",
+  "project_id": "",
+  "revision": 0,
+  "bundle_sha256": "eff30e4ba6e03407035cdb8bd18a5e50b802854ede2c0c6cd136bf07b0a939f3",
+  "intent_sha256": "",
+  "design_check": "FAIL",
+  "preflight": "BLOCKED",
+  "deployable": false,
+  "counts": {
+    "switches": 0,
+    "servers": 0,
+    "access_links": 0,
+    "fabric_links": 0,
+    "switch_ports": 0,
+    "bgp_neighbors": 0,
+    "pfc_by_priority": {}
+  },
+  "reference_mode_diffs": [],
+  "blockers": [
+    "DESIGN_CHECK_FAILED",
+    "INVALID_CANDIDATE_ROW_TYPE"
+  ],
+  "warnings": [],
+  "errors": [
+    {
+      "code": "INVALID_CANDIDATE_ROW_TYPE",
+      "file": "candidates/pod_1_leaf_1/config_db.candidate.json",
+      "reason": "对象类型错误 [PORT.Ethernet0]: 期望 dict/object，实际为 str",
+      "object_path": "PORT.Ethernet0"
+    }
+  ],
+  "devices": [],
+  "links": [],
+  "evidence": []
+}

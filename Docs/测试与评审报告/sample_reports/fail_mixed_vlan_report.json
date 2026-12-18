@@ -1,0 +1,37 @@
+{
+  "contract_version": "3.0-p0.1",
+  "run_id": "p0a-20261218T023113Z-9c4186c8db2c",
+  "project_id": "",
+  "revision": 0,
+  "bundle_sha256": "07f3e8a1e7c8cd585a052417d3cc9ad56ee286602ad4a5f6ed2697e3921281bd",
+  "intent_sha256": "",
+  "design_check": "FAIL",
+  "preflight": "BLOCKED",
+  "deployable": false,
+  "counts": {
+    "switches": 0,
+    "servers": 0,
+    "access_links": 0,
+    "fabric_links": 0,
+    "switch_ports": 0,
+    "bgp_neighbors": 0,
+    "pfc_by_priority": {}
+  },
+  "reference_mode_diffs": [],
+  "blockers": [
+    "DESIGN_CHECK_FAILED",
+    "WORKBOOK_INTENT_VLAN_MISMATCH"
+  ],
+  "warnings": [],
+  "errors": [
+    {
+      "code": "WORKBOOK_INTENT_VLAN_MISMATCH",
+      "file": "Engineering_Plan.xlsx",
+      "reason": "工程表 [接入VLAN] 与 engineering_intent.servers 跨版本不一致: 工程表={'pod_1_endpoint_1': {'connections': 2, 'vlan': 100}, 'pod_1_endpoint_2': {'connections': 2, 'vlan': 100}, 'pod_1_endpoint_3': {'connections': 2, 'vlan': 100}, 'pod_1_endpoint_4': {'connections': 2, 'vlan': 100}} vs 意图={'pod_1_endpoint_1': {'vlan': 300, 'connections': 2}, 'pod_1_endpoint_2': {'vlan': 100, 'connections': 2}, 'pod_1_endpoint_3': {'vlan': 100, 'connections': 2}, 'pod_1_endpoint_4': {'vlan': 100, 'connections': 2}}",
+      "object_path": "接入VLAN"
+    }
+  ],
+  "devices": [],
+  "links": [],
+  "evidence": []
+}

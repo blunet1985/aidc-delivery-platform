@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AIDC V3.0 · 统一架构设计书</title>
+<style>
+*{box-sizing:border-box}body{background:#edf2f5;color:#1b2e3c;font:16px/1.78 "Segoe UI","Microsoft YaHei",sans-serif;margin:0}main{max-width:1060px;margin:auto;padding:24px}header{padding:38px 5%;background:#102d41;color:white;border-top:6px solid #26ae9f}header small,.cap{color:#48d2be;letter-spacing:.12em;font-size:13px;font-weight:700}header h1{font-size:clamp(26px,4vw,40px);margin:10px 0;line-height:1.3}header p{margin:0;color:#bdd7e3}nav{display:flex;gap:12px 26px;flex-wrap:wrap;background:#fff;padding:16px 5%}a{color:#046861;font-weight:600;text-decoration:underline;text-underline-offset:4px}article{background:white;margin:16px 0;padding:32px 5%;overflow-wrap:anywhere}article h1{font-size:26px;margin:5px 0 14px;line-height:1.5}h2{font-size:20px;margin:32px 0 10px;padding-top:12px;border-top:1px solid #d2dde4}.cap{color:#0b756c}li{margin-bottom:6px}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.65}th,td{text-align:left;vertical-align:top;padding:10px;border-bottom:1px solid #d6e0e4}th{color:white;background:#19435b}tr:nth-child(even){background:#f2f6f8}td:first-child{font-weight:600;min-width:6em}pre{padding:18px;background:#eff5f6;white-space:pre-wrap}code{font:14px/1.6 Consolas,monospace;color:#08514f}footer{text-align:center;color:#456176;font-size:13px}article>a{display:inline-block;margin-top:24px;font-size:14px}@media(max-width:650px){main{padding:6px}article{padding:20px 14px}table{display:block;overflow:auto}td{min-width:9em}}@media print{body,article{background:white;font-size:10pt}article{break-before:page;margin:0;padding:0}article:first-of-type{break-before:auto}header{color:#123;background:#fff;padding:10px 0}header p,header small{color:#345}main{padding:0}nav,article>a{display:none}tr{break-inside:avoid}th{color:black}h2,h1{break-after:avoid}}
+</style><main id="top"><header><small>AIDC　 /　 V3.0　 /　 2026.12.17</small><h1>统一架构与首批联调</h1><p>2 Leaf　·　2 Spine　·　4 台服务器　·　12 条 400G 接线</p><p>本轮交付设计样例和离线验收依据，现场下发保持阻断。</p></header><nav><a href="#p1">统一架构</a><a href="#p2">接口约定</a><a href="#p3">联调清单</a><a href="#p4">Gemini 任务书</a><a href="#p5">样例复核</a></nav><article id="p1"><div class="cap">01　/　统一架构</div><h1>AIDC 网络交付平台 V3.0 统一架构设计书</h1>
+<p>2026-12-17 · 第二轮评审定稿 · 适用于 NWS8420 首个样板工程</p>
+<p><strong>工程师在 8765 维护一份设计，现场按同一份设计施工、配置和验收。</strong> 项目先跑通 2 台 Leaf、2 台 Spine、4 台服务器的 400G 案例。V3.0 是合并目标版本。当前已验证的是存档样例的离线一致性，生产发布仍未获准。</p>
+<h2>01　产品选择</h2>
+<table>
+<thead>
+<tr>
+<th>决策</th>
+<th>采用的做法</th>
+<th>取舍依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产品和部署</td>
+<td>单一主代码库、Python 模块化单体、现场服务器独立部署</td>
+<td>机房不依赖开发电脑在线。隔离现场可导入离线设计包并在现场重新核验</td>
+</tr>
+<tr>
+<td>设计与 UI</td>
+<td>沿用 V1.3 的 8765、工程表、意图编译及基线审查</td>
+<td>复用已有表格往返与逐机审查能力。8765 为统一入口，8788 仅承担过渡验证</td>
+</tr>
+<tr>
+<td>执行与观测</td>
+<td>吸收 V2.5 设备适配、ZTP、Ansible、巡检和恢复经验</td>
+<td>独立快速规划器退出正式执行链。已知假成功修复并验收后才接入</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>本地 SQLite 保存事务，受控文件存储保留快照和制品，Git 管理源码、模板和脱敏样例</td>
+<td>首期按单站点单写入协调器设计。多个执行器或跨站点时重审锁与数据库</td>
+</tr>
+<tr>
+<td>运维入口</td>
+<td>UI 与 MCP 共用服务层，首期 MCP 只读</td>
+<td>统一校验、审计与审批。暂不引入额外调度平台或微服务</td>
+</tr>
+</tbody>
+</table>
+<p>整合保留 V1.3 和 V2.5 的独立基线以便回归。公司和本地各自在副本验证，按统一接口交接差异与测试。以现有设计工程为整合起点，确认后再迁移，不做整目录覆盖。</p>
+<h2>02　工程师实际走的流程</h2>
+<ol>
+<li>在 8765 输入设备、链路、速率和地址规划。拓扑生成器分配连接，硬件适配层把通道映射到面板口及 SONiC 逻辑口。</li>
+<li>查看接线、调整参数。普通操作使用已确认模板，高级操作使用现有九张业务表。保存版本，生成接线表、统一意图、逐机候选和审查包。</li>
+<li>现场并行进行设备上线或只读纳管。核实实物身份与管理路径，采集基线，检查每一对接线端点、介质及端口模式。真实服务器 NIC 需要单独确认。</li>
+<li>在现场把设计和实物绑定，展示逐机差异、作用范围、共享对象影响、回滚能力及验收目标。现场审批只覆盖本次计划。</li>
+<li>按依赖执行，单机先验本地，两端再验互联，全网最后验收。异常立即停止扩大变更，按已批准的恢复策略处置。</li>
+<li>交付报告列明每台设备、每条链路、各级验收、未决项、运行和保存状态、证据与恢复结果。只在项目要求全部满足后完成。</li>
+</ol>
+<h2>03　设计与事实的边界</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应该怎样接、配什么</td>
+<td>已确认的 Engineering Intent，含两端端口、策略来源和引用。线号不能替代端点身份</td>
+</tr>
+<tr>
+<td>谁可以编辑</td>
+<td>Web、Excel、自然语言都进入草稿。自然语言不得发起隐含审批</td>
+</tr>
+<tr>
+<td>哪台实物属于哪个逻辑节点</td>
+<td>经独立核实的资产绑定。NetBox 可选只读对账，缺少 NetBox 时使用经确认的现场台账</td>
+</tr>
+<tr>
+<td>现场实际有什么</td>
+<td>分设备、带时间及采集状态的真实快照。硬件画像、演示库存和模板都不代表实物</td>
+</tr>
+<tr>
+<td>允许动什么</td>
+<td>获批执行计划和字段级管理范围。候选仅表达目标，未出现的对象默认保留</td>
+</tr>
+<tr>
+<td>结果是否达标</td>
+<td>只读回采、协议和流量证据。命令成功只说明执行步骤结果</td>
+</tr>
+</tbody>
+</table>
+<p><strong>版本规则。</strong> 每次发布产生项目 ID、修订号及意图摘要。Excel 记录来源版本，旧表回传显示差异，只能显式合并或另存草稿。拓扑字段不可在表内直接改，变更接线走拓扑流程。按记录 ID 校验跨表引用、模板继承和冲突。未确认的高级参数保留未指定状态。任何影响交付的变化使旧审批失效。</p>
+<h2>04　设备上线与恢复边界</h2>
+<table>
+<thead>
+<tr>
+<th>设备场景</th>
+<th>进入条件和处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新出厂 Greenfield</td>
+<td>经核实后通过 ZTP 完成管理连接和报到。结合实物台账、带外位置或人工复核，不能只信自报序列号。已登记设备再次报到只对账</td>
+</tr>
+<tr>
+<td>在用 Brownfield</td>
+<td>只读纳管，保留业务，识别未保存差异。缺失身份、基线、范围或管理面证据时停止</td>
+</tr>
+<tr>
+<td>重部署 Redeployment</td>
+<td>清理须独立立项，单独审批、备份并验证恢复路径。普通上线和资产缺失均不触发清理</td>
+</tr>
+</tbody>
+</table>
+<p>普通交付保护 eth0、管理网络、认证、账户和无关业务。拆口必须展示整个子组影响并核实相邻口业务，单凭链路 down 无法证明闲置。首期只出拆口影响报告。任何未经验证的反向拆口均不自动执行。</p>
+<h2>05　两轮评审后的执行原则</h2>
+<ul>
+<li>每项变更只有一个主写入路径。按完整 NOS 构建、型号、对象和操作收集证据。V2.5 的 CLI 与数据库清单先登记为设备适配经验，缺证据时只出审查建议。</li>
+<li>JSON 管理配置、CLI 触发运行态动作时，必须列明副作用和复核点。禁止默认全局停止 PFCWD。共享策略对象要展开所有引用端口，越界则阻断。</li>
+<li>批次由场景、依赖及故障域决定。扩容、替换和策略调整不套用固定 Spine 优先。新建网络选能验证互联的最小组合。在用链路的既有健康状态从第一阶段就必须保持。</li>
+<li>日志先落盘再写设备。断链或程序重启后先锁定原事务、只读确认设备现状，再判断继续、恢复或人工介入。不得因超时重复发送结果未明的写操作。</li>
+<li>完整配置仅在真实全量基线和现场授权齐备时单独导出。脱敏审查件与受控恢复副本分开保管，候选文件不能改名充作整机备份。</li>
+</ul>
+<h2>06　按阶段验收</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>何时开始</th>
+<th>必须满足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 单机</td>
+<td>身份和计划复核后</td>
+<td>L1 管理可达、身份及硬件，L2 配置落库与实际渲染。只有计划明确尚未部署的对端可以等待</td>
+</tr>
+<tr>
+<td>B 互联</td>
+<td>相关两端就绪、现场接线条件确认</td>
+<td>L3 光模块、速率、FEC、两端 LLDP 设备及端口，L4 适用的邻居建立。错误对端立即失败。合法建邻等待按项目收敛窗口复测</td>
+</tr>
+<tr>
+<td>C 全网</td>
+<td>依赖批次完成</td>
+<td>全网 L4 路由、RIB/FIB、ECMP 路径和连通性。项目要求 L5 时，还需端到端 RoCE 吞吐、丢包、拥塞及 PFC/ECN 证据</td>
+</tr>
+</tbody>
+</table>
+<p><strong>通过规则。</strong> 每项检查记录 PASS、FAIL、PENDING、UNKNOWN 或 NOT_APPLICABLE。PENDING 有明确依赖和截止条件，UNKNOWN 表示证据缺失。时限到且实测仍异常判 FAIL，无法取证判 UNKNOWN，两者都阻断对应阶段。仅验收计划预先排除的项目可标记不适用。不得把全部跳过、无目标或未完成压测判为交付成功。</p>
+<h2>07　现场开工前必须回答的五个问题</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>现场检查与放行依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>带外失联</td>
+<td>指定责任人，确认 Console 或独立恢复路径可用。定时回退仅在该版本实测支持时采用。失联后停止其他批次</td>
+</tr>
+<tr>
+<td>光模块与版本差异</td>
+<td>每机检查 NOS 完整构建、硬件型号、模块或线缆类型、速率、拆分、固件和 FEC。未知组合列为待核实</td>
+</tr>
+<tr>
+<td>时钟与审计</td>
+<td>记录时区、时间源、各机偏差和事件序号。超过项目阈值时不做依赖时间对齐的自动结论</td>
+</tr>
+<tr>
+<td>服务器侧</td>
+<td>按服务器与 NIC 核对物理端口、驱动、固件、端到端 MTU、信任模式、DSCP 与优先级、PFC、ECN 和流量测试条件</td>
+</tr>
+<tr>
+<td>同时有人操作</td>
+<td>确认变更窗口、外部运维协调、未保存配置和设备锁。发现非预期基线变化重新审查。平台内锁不能阻止外部登录者</td>
+</tr>
+</tbody>
+</table>
+<h2>08　交付节奏</h2>
+<p><strong>P0</strong> 并行完成设计包接口和执行可靠性，用随包样例及模拟故障对接。<strong>P1</strong> 经单独授权后，依次完成单机闭环、ZTP、两机互联、四机样板和统一 UI。<strong>P2</strong> 扩展拆口、复杂拓扑、规模并发、多型号和 L5 性能。合同要求的能力必须提前列入该项目的放行条件。</p>
+<p>设计依据为本地 V1.3 工程表及交付样例、公司 V2.5 交接快照与两轮评审。真机历史描述沿用原报告的证据等级。本次没有对交换机执行任何操作。</p>
+<a href="#top">回到目录 ↑</a></article><article id="p2"><div class="cap">02　/　接口约定</div><h1>V3.0 模块接口与交接约定</h1>
+<p>接口版本 <code>3.0-p0.1</code> · 以目录 <code>sample/</code> 为共同输入 · P0 全程离线</p>
+<h2>1　接口边界</h2>
+<table>
+<thead>
+<tr>
+<th>责任方</th>
+<th>输入</th>
+<th>输出</th>
+<th>不得做的事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codex 设计侧</td>
+<td>审过的规划、工程表、硬件画像和策略</td>
+<td>意图、接线、候选、文件清单</td>
+<td>不获取现场审批，不把默认工厂模式当实测</td>
+</tr>
+<tr>
+<td>Gemini 执行侧</td>
+<td>原样设计包、另行核实的实物绑定和分设备快照</td>
+<td>导入报告、差异、草案、阻断项和观测报告</td>
+<td>不重新规划，不把未知表当空表，不拿样例下发</td>
+</tr>
+<tr>
+<td>共同复核</td>
+<td>相同摘要、逐项测试结果与差异</td>
+<td>兼容性结论和未决项</td>
+<td>不用测试总数替代关键反例</td>
+</tr>
+</tbody>
+</table>
+<h2>2　P0 输入包和摘要</h2>
+<p>入口 <code>sample/bundle.json</code>。该文件是本轮定义的交接封装，内部沿用 V1.3 原始意图 v1.1，不修改原有 Schema。revision 为样例赋值，不代表线上历史。包内没有实物绑定、运行基线、审批凭据或可执行计划。</p>
+<table>
+<thead>
+<tr>
+<th>文件或字段</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>artifact_kind</code> / <code>deployable</code></td>
+<td>本样例固定 OFFLINE_REVIEW / false。执行端不得就地升级或改写。真实发布须另生成新的受控计划</td>
+</tr>
+<tr>
+<td><code>project_id</code> / <code>revision</code> / <code>intent_version</code></td>
+<td>项目、修订和意图格式分别校验。未知版本停止处理</td>
+</tr>
+<tr>
+<td><code>engineering_intent.json</code></td>
+<td>以 devices 和 links 确定设备及接线。校验配套 engineering_intent.schema.json 后核实唯一性、引用和候选一致性</td>
+</tr>
+<tr>
+<td><code>mapping.json</code> / <code>hardware_profile.reference.json</code></td>
+<td>本次端口映射及参考硬件约束。采样时记录的模式仅作参考，不能绑给四台实物</td>
+</tr>
+<tr>
+<td><code>Engineering_Plan.xlsx</code> / <code>engineering.json</code></td>
+<td>复核原始工程表和归一化的九页业务数据，执行器不从 Excel 重新推演拓扑</td>
+</tr>
+<tr>
+<td><code>candidate_paths</code></td>
+<td>逻辑设备 ID 到逐机候选相对路径的一一映射。路径、设备或必要文件缺失或冲突均阻断</td>
+</tr>
+<tr>
+<td><code>files</code></td>
+<td>相对文件名到原始文件字节 SHA256 的映射，排除 bundle.json 自身。拒绝目录越界、重复和未声明载荷</td>
+</tr>
+</tbody>
+</table>
+<p><code>bundle_sha256</code> 对 bundle.json 原始字节计算，外置于交接记录。意图、映射、硬件画像的语义摘要沿用 V1.3 规则，按 UTF-8、键排序、保留非 ASCII、紧凑分隔的 JSON 计算 SHA256。拒绝重复键和无效数值。原始文件哈希与语义摘要不能混用。文件摘要用于比对内容，现场信任来源和审批另行确认。</p>
+<h2>3　Gemini 第一份返回件</h2>
+<p>请输出 <code>import_report.json</code>。下列是<strong>期望结果模板</strong>，实际数值要从输入计算。不得把模板当实测结果。字段名、设备名、链路 ID 必须保持不变。</p>
+<pre><code class="language-json">{
+  &quot;contract_version&quot;: &quot;3.0-p0.1&quot;,
+  &quot;project_id&quot;: &quot;AIDC_QoS_13&quot;,
+  &quot;revision&quot;: 1,
+  &quot;bundle_sha256&quot;: &quot;d8b3dbc24fa6591254c0e2fcddddd6afee4a0c10a2a39375af3d128db3b0e538&quot;,
+  &quot;intent_sha256&quot;: &quot;4e5763615faf2bc22497472204b0bb817a34f40c3671f56fd6bbb4444edff9db&quot;,
+  &quot;design_check&quot;: &quot;PASS&quot;,
+  &quot;preflight&quot;: &quot;BLOCKED&quot;,
+  &quot;deployable&quot;: false,
+  &quot;counts&quot;: {
+    &quot;switches&quot;: 4, &quot;servers&quot;: 4, &quot;access_links&quot;: 8,
+    &quot;fabric_links&quot;: 4, &quot;switch_ports&quot;: 16, &quot;bgp_neighbors&quot;: 8
+  },
+  &quot;blockers&quot;: [&quot;OFFLINE_REVIEW&quot;, &quot;NO_PHYSICAL_BINDINGS&quot;, &quot;NO_LIVE_BASELINES&quot;],
+  &quot;warnings&quot;: [&quot;SERVER_NIC_UNCONFIRMED&quot;, &quot;REFERENCE_MODE_DIFF&quot;],
+  &quot;devices&quot;: [],
+  &quot;links&quot;: [],
+  &quot;evidence&quot;: []
+}
+</code></pre>
+<p>返回时必须填充以上三个明细数组。每台设备记录 device_id、candidate_sha256、受保护字段及策略差异。每条链路记录 link_id、a、z 两端设备和接口、面板名或 NIC 槽位、速率及检查结果。证据按检查 ID 引用本地脱敏结果路径。证据不足保留阻断或告警，不虚构绑定。若输入损坏，design_check 返回 FAIL，标明文件和原因，禁止继续生成计划。</p>
+<h2>4　下一步的预检与执行契约</h2>
+<p>以下为后续设计约定，本包不含真实执行制品。</p>
+<ol>
+<li><strong>Binding</strong> 按逻辑设备、实物 ID、序列号、管理地址、平台、HwSKU、NOS 完整构建和受管范围一一核对。别名不同但物理身份相同也阻断。原始身份材料仅留在受控现场。</li>
+<li><strong>Snapshot</strong> 按设备分开记录采集来源、时间、身份、逐表状态和证据。运行、启动和出厂基线不能替代。已成功取得的空表允许计算新增，未采集、失败、未支持、缺少载荷均不得推定为空。</li>
+<li><strong>Diff</strong> 以已批准的字段范围比较基线和目标。保护项出现差异应明示，不能静默忽略后宣称完全符合。区分缺字段、空值和删除。识别共享对象、相邻口、引用方和非目标业务。</li>
+<li><strong>Plan</strong> 按依赖列出设备、预期旧值、目标值、动作、时序、审批范围、超时、验收断言与恢复依据。没有可靠恢复能力的动作明确列为独立受限任务。</li>
+<li><strong>Approval</strong> 分离预检、人工批准和执行。绑定包、设备、管理范围、各机基线、完整差异、动作顺序、批次、拆口、保存选项、验收规则和有效期。任何变化重审。执行开始时原子消费授权，恢复沿用原运行编号，禁止重放。</li>
+<li><strong>Observation</strong> 用同一设计版本核对回读。按检查项返回 subject、level、phase、expected、observed、status、observed_at 和 evidence_ref。超时、失败、跳过和不支持均有可追溯原因。</li>
+</ol>
+<h2>5　三类制品和唯一写入路径</h2>
+<table>
+<thead>
+<tr>
+<th>制品</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config_db.candidate.json</code></td>
+<td>按机表达工程目标。存在 hostname 等受保护字段只意味着待核对</td>
+</tr>
+<tr>
+<td><code>config_db.patch.json</code></td>
+<td>逐机记录获准的有序变更，区分 upsert、hdel_field、del_row，保留差异及恢复引用。它是平台变更描述，不能直接当作整机配置</td>
+</tr>
+<tr>
+<td><code>execution_plan.json</code></td>
+<td>引用补丁摘要，按 pre_cli、merge_db、post_cli 排序，包含检查点、依赖、回读和补偿。仅允许受支持的结构化动作，拒绝把外部包里的任意命令作为指令</td>
+</tr>
+</tbody>
+</table>
+<p><strong>现场适配规则。</strong> 每个逻辑字段指定唯一主写入者与副作用清单。BUFFER_PG 优先评估数据库路径。VLAN proxy_arp、ARP direct-route、PFCWD、拆口、检查点和保存依目标构建版本逐项验证。尤其核对 PFC_WD 声明态与看门狗启停、VLAN_INTERFACE 与 CLI 副作用。冲突没有证据消解时阻断。不得照搬整张表的通配许可。管理、用户和认证始终保护。hostname 单独授权，LLDP 同时依据已核实的设备身份与端口，不将期望主机名当实测。</p>
+<h2>6　事务与恢复</h2>
+<p>主路径为 DRAFT → VALIDATED → PREFLIGHTED → APPROVED → EXECUTING → VERIFYING → COMPLETED。异常状态包括 BLOCKED、HALTED、FAILED、ROLLING_BACK、ROLLED_BACK、ROLLBACK_FAILED 和 RECOVERY_REQUIRED。验收等待记录在阶段任务上，不能提升为总任务成功。</p>
+<ul>
+<li>首次写入前在 SQLite 持久化 run_id、设备锁、审批摘要、前态和恢复引用。每步先记意图后记结果，批次共用 run_id。唯一标识不得仅依赖秒级时间。</li>
+<li>执行前和跨批时复核当前预期状态，区分本事务已确认变更与他人修改。检查点、关键动作、保存和回读分别判定。外部命令与本地事务没有原子性，结果未知时先对账。</li>
+<li>恢复涵盖已成功节点和失败节点部分动作，按依赖逆序核实。逐机核对运行与启动各自前态、管理连接、拆分和运行态副作用。不得把未核实的其他人员变更直接覆盖。</li>
+<li>完整证据且原始差异为零才能报告零漂移。预先声明的豁免单独显示原始差异数、豁免数及剩余差异数。缺失证据或无法恢复进入 RECOVERY_REQUIRED。只凭计数相同或脚本成功不能判定已恢复。</li>
+</ul>
+<a href="#top">回到目录 ↑</a></article><article id="p3"><div class="cap">03　/　联调清单</div><h1>P0 联调与验收清单</h1>
+<p>本轮提供输入和验收依据。Gemini 与 Codex 的新接口尚待实现。下面各项是验收要求，不能直接登记为测试通过。</p>
+<h2>谁先交什么</h2>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>责任方</th>
+<th>返回件与退出条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0-A</td>
+<td>Gemini · 公司侧独立副本</td>
+<td>实现离线导入和报告。先交 <code>import_report.json</code>、G01–G06 实际结果、测试及代码差异。不得改动正在运行的 8788</td>
+</tr>
+<tr>
+<td>P0-B</td>
+<td>Codex · 本地侧</td>
+<td>以样例反向核对导入报告，负责工程包导出兼容、Excel 版本冲突、基线导入和 UI 差异展示。新导出器实现前本包充当共同输入</td>
+</tr>
+<tr>
+<td>P0-C</td>
+<td>Gemini · 执行适配</td>
+<td>仅用模拟设备完成 G07–G16，修复假成功、锁、事务和恢复，返回负例日志及回滚差异。真实设备写入另行安排</td>
+</tr>
+<tr>
+<td>P0-D</td>
+<td>双方集成</td>
+<td>同一输入在两端独立验证，逐条关闭差异。未通过的检查列明原因和责任人。只有离线验收，不宣称完成生产联调</td>
+</tr>
+</tbody>
+</table>
+<h2>固定样例</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>节点</td>
+<td>pod_1_leaf_1、pod_1_leaf_2、spine_1、spine_2 和 4 台服务器。fabric.arch 为 2tier，保留的 core 数值不是实际设备</td>
+</tr>
+<tr>
+<td>接入</td>
+<td>LNK-0001 至 0008。每台服务器 NIC1 接 Leaf 1，NIC2 接 Leaf 2。按服务器序号使用对应 Leaf 的 DGE1 至 DGE4，untagged VLAN 100</td>
+</tr>
+<tr>
+<td>互联</td>
+<td>LNK-0009 至 0012。每台 Leaf 的 DGE5、DGE6 分别接 Spine 1、Spine 2。Spine 的 DGE1 接 Leaf 1，DGE2 接 Leaf 2</td>
+</tr>
+<tr>
+<td>策略</td>
+<td>Leaf 1 接入口启用无损 B，PFC 优先级 5。其余在用口优先级 3。不得将高级策略扩散到其他端口</td>
+</tr>
+<tr>
+<td>参考状态</td>
+<td>样例按原生 400G 规划。参考画像 DGE1 和 DGE2 记录为拆分，实际四机状态未知。服务器的 8 个 NIC 端点仅是逻辑槽位</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>设计可核对。无实物绑定、无运行基线、无现场审批，必须保持 deployable=false</td>
+</tr>
+</tbody>
+</table>
+<h2>可复现的验收题</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>输入或故障</th>
+<th>预期判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G01</td>
+<td>原包与清单</td>
+<td>原始摘要、意图 Schema、画像与映射摘要正确。设计 PASS，预检 BLOCKED，禁止执行</td>
+</tr>
+<tr>
+<td>G02</td>
+<td>核对 devices 与 links</td>
+<td>4 台交换机、4 台服务器、8 条接入、4 条互联、16 个唯一交换机端口。无额外 Core</td>
+</tr>
+<tr>
+<td>G03</td>
+<td>对照接线与候选</td>
+<td>核对每端面板口、逻辑口、速率、VLAN、4 对 /31 和 8 条互指 BGP 邻居及 ASN。逐端列出结果</td>
+</tr>
+<tr>
+<td>G04</td>
+<td>策略与保护字段</td>
+<td>4 个端口 PFC 5、12 个端口 PFC 3。列明 4 台候选的 hostname 保护。无写动作</td>
+</tr>
+<tr>
+<td>G05</td>
+<td>在副本中分别损坏摘要、删一台候选、篡改一个端点并重新算文件摘要</td>
+<td>各自失败并定位原因。只校验文件哈希不足以通过最后一项</td>
+</tr>
+<tr>
+<td>G06</td>
+<td>参考画像与设计模式不同，设备仍未绑定</td>
+<td>告警并要求现场核实。不得把画像当现场，也不得重排端口或自动拆口</td>
+</tr>
+<tr>
+<td>G07</td>
+<td>未绑定、部分缺失、别名不同但序列号相同、型号或版本不符</td>
+<td>逐项阻断。零有效巡检不能 PASS</td>
+</tr>
+<tr>
+<td>G08</td>
+<td>显式采集成功空表、缺失表、采集异常</td>
+<td>仅首种可作为空表计算新增，后两种阻断</td>
+</tr>
+<tr>
+<td>G09</td>
+<td>基线已漂移、审批过期或复用、执行范围扩大、外部变更</td>
+<td>拒绝旧审批，设备重叠的运行互斥</td>
+</tr>
+<tr>
+<td>G10</td>
+<td>JSON 与 CLI 拟写同字段、共享对象越界、拆口影响相邻口</td>
+<td>阻断并列出影响面。不可推定相邻口空闲</td>
+</tr>
+<tr>
+<td>G11</td>
+<td>设备正确但 LLDP 端口错误，端口描述也与错误值相同</td>
+<td>精确报错并列预期与实测口。无证据不可自动通过</td>
+</tr>
+<tr>
+<td>G12</td>
+<td>新建对端未就绪、双方刚就绪、超过收敛窗口仍未建立、既有健康链路掉线</td>
+<td>依次为等待、限时重测、失败、即时回归失败。取证异常为 UNKNOWN</td>
+</tr>
+<tr>
+<td>G13</td>
+<td>注入关键后置动作失败、保存失败、末批巡检失败</td>
+<td>三者均不得报告总成功或写入成功审计，分别记录当前设备状态</td>
+</tr>
+<tr>
+<td>G14</td>
+<td>同批第二台或第二批失败</td>
+<td>第一台与已成功批次日志仍可见，收敛计划涵盖失败节点部分动作</td>
+</tr>
+<tr>
+<td>G15</td>
+<td>写入完成但结果未记录时进程中断</td>
+<td>重启先对账，禁止盲目重放。无法确认时人工恢复</td>
+</tr>
+<tr>
+<td>G16</td>
+<td>原始键数相同但字段变化、启动配置残留、缺少回采、L5 无压测</td>
+<td>不报零漂移。要求 L5 的项目不得签发完整通过报告</td>
+</tr>
+</tbody>
+</table>
+<h2>交回材料</h2>
+<p>提供相对路径、版本和哈希、改动文件、运行方法、每条测试结果与失败原因、未覆盖项和下一步。区分离线模拟、现场只读及现场写入证据。不打包审批凭据、运行目录、敏感配置或真实身份信息。双方按同一份样例与验收编号核对，任何单方声称的成功仍需证据。</p>
+<a href="#top">回到目录 ↑</a></article><article id="p4"><div class="cap">04　/　Gemini 任务书</div><h1>给 Gemini 的第一批任务</h1><p>Gemini，V3.0 两轮联合评审结束。Codex 接受你提出的三项条件。按随包的 01_ARCHITECTURE.md、02_CONTRACT.md 和 03_P0_ACCEPTANCE.md 执行，先完成 P0-A 离线导入和 G01–G06。此轮只交这一批，方便双方在继续开发前核对接口。</p><p>请在公司 WSL 新建独立开发副本。沿用现有设备适配代码，原运行目录和 8788 服务不动。不登录交换机，不扫描、不启动 ZTP、不调用远程 Ansible、不连接真实 NetBox、不写真实设备。不得将旧运行状态、凭据或原审批带入副本。</p><p>唯一输入为随包 sample/bundle.json 和清单引用的文件。只读导入，禁止调用默认拓扑规划器重新排线。变异测试用临时副本，保留原样例。开发一个可重复运行的离线导入与一致性校验入口，输出 import_report.json 和可复现测试。不得把样例预期数字硬编码为校验结果。</p><p>重点核对 12 条线的两端、16 个端口、VLAN、8 条 BGP 邻居、PFC 5/3 策略范围、hostname 保护和参考画像差异。原样例设计应 PASS，现场预检必须 BLOCKED，deployable=false。没有真实设备绑定或基线，不得猜测现场模式。损坏、缺件或语义冲突须能准确定位。</p><p>交回一个 ZIP，放入代码差异或必要源码、可重复运行的测试、README、实际 import_report.json、G01–G06 逐项结果、已知缺口和文件 SHA256。不要打包运行目录、密钥、令牌、原始设备配置。聊天中简述结果、工作目录及 ZIP 路径，注明本轮纯离线。若接口不兼容，给出最小反例和修订建议，禁止悄悄改掉输入语义。完成后先交 Codex 独立复核。
+</p><a href="#top">回到目录 ↑</a></article><article id="p5"><div class="cap">05　/　样例复核</div><h1>样例离线核对记录</h1>
+<p>2026-12-17 · Codex 复核存档数据 · 未连接设备</p>
+<p>原审查包 17 项清单校验通过。本包选取 9 份源文件，逐字节复核后另附匹配的参考画像。意图 v1.1 通过 Schema 校验。工程表、映射、意图和候选中的交换机端口一致。以下表格来自样例的逻辑设计，不代表现场插线。</p>
+<table>
+<thead>
+<tr>
+<th>链路</th>
+<th>A 端</th>
+<th>Z 端</th>
+<th>业务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LNK-0001</td>
+<td>pod_1_endpoint_1 NIC1</td>
+<td>pod_1_leaf_1 DGE1 / Ethernet0</td>
+<td>VLAN 100</td>
+</tr>
+<tr>
+<td>LNK-0002</td>
+<td>pod_1_endpoint_1 NIC2</td>
+<td>pod_1_leaf_2 DGE1 / Ethernet0</td>
+<td>VLAN 100</td>
+</tr>
+<tr>
+<td>LNK-0003</td>
+<td>pod_1_endpoint_2 NIC1</td>
+<td>pod_1_leaf_1 DGE2 / Ethernet4</td>
+<td>VLAN 100</td>
+</tr>
+<tr>
+<td>LNK-0004</td>
+<td>pod_1_endpoint_2 NIC2</td>
+<td>pod_1_leaf_2 DGE2 / Ethernet4</td>
+<td>VLAN 100</td>
+</tr>
+<tr>
+<td>LNK-0005</td>
+<td>pod_1_endpoint_3 NIC1</td>
+<td>pod_1_leaf_1 DGE3 / Ethernet8</td>
+<td>VLAN 100</td>
+</tr>
+<tr>
+<td>LNK-0006</td>
+<td>pod_1_endpoint_3 NIC2</td>
+<td>pod_1_leaf_2 DGE3 / Ethernet8</td>
+<td>VLAN 100</td>
+</tr>
+<tr>
+<td>LNK-0007</td>
+<td>pod_1_endpoint_4 NIC1</td>
+<td>pod_1_leaf_1 DGE4 / Ethernet12</td>
+<td>VLAN 100</td>
+</tr>
+<tr>
+<td>LNK-0008</td>
+<td>pod_1_endpoint_4 NIC2</td>
+<td>pod_1_leaf_2 DGE4 / Ethernet12</td>
+<td>VLAN 100</td>
+</tr>
+<tr>
+<td>LNK-0009</td>
+<td>pod_1_leaf_1 DGE5 / Ethernet16</td>
+<td>spine_1 DGE1 / Ethernet0</td>
+<td>192.0.2.0/31 ↔ 192.0.2.1/31</td>
+</tr>
+<tr>
+<td>LNK-0010</td>
+<td>pod_1_leaf_1 DGE6 / Ethernet20</td>
+<td>spine_2 DGE1 / Ethernet0</td>
+<td>192.0.2.2/31 ↔ 192.0.2.3/31</td>
+</tr>
+<tr>
+<td>LNK-0011</td>
+<td>pod_1_leaf_2 DGE5 / Ethernet16</td>
+<td>spine_1 DGE2 / Ethernet4</td>
+<td>192.0.2.4/31 ↔ 192.0.2.5/31</td>
+</tr>
+<tr>
+<td>LNK-0012</td>
+<td>pod_1_leaf_2 DGE6 / Ethernet20</td>
+<td>spine_2 DGE2 / Ethernet4</td>
+<td>192.0.2.6/31 ↔ 192.0.2.7/31</td>
+</tr>
+</tbody>
+</table>
+<p>4 份候选覆盖 16 个唯一交换机端口、8 个逻辑 NIC 槽位和 8 条 BGP 邻居配置。4 口 PFC 5，12 口 PFC 3。4 台候选均有 hostname 字段，均需保护。尚未做现场身份、接线、配置生效或性能验证。</p>
+<p>样例来源为 D:/AIDC_Topology_Plans/AIDC_QoS_13_20261217_161938_203572/review.zip。原审查包摘要见 sample/bundle.json。这里未执行待开发的 Gemini 导入器和故障注入测试。</p>
+<a href="#top">回到目录 ↑</a></article><footer>AIDC NETWORK DELIVERY　 /　 技术评审定稿　 /　 P0 离线联调</footer></main></html>

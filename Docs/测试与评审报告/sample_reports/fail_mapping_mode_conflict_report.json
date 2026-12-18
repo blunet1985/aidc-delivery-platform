@@ -1,0 +1,200 @@
+{
+  "contract_version": "3.0-p0.1",
+  "run_id": "p0a-20261218T023113Z-80adffceb088",
+  "project_id": "",
+  "revision": 0,
+  "bundle_sha256": "7a2a58f0b175b60408ee020807416ade0ab65c3762d60dbe555fa4f23ec227ec",
+  "intent_sha256": "",
+  "design_check": "FAIL",
+  "preflight": "BLOCKED",
+  "deployable": false,
+  "counts": {
+    "switches": 0,
+    "servers": 0,
+    "access_links": 0,
+    "fabric_links": 0,
+    "switch_ports": 0,
+    "bgp_neighbors": 0,
+    "pfc_by_priority": {}
+  },
+  "reference_mode_diffs": [
+    {
+      "link_id": "LNK-0001",
+      "side": "z",
+      "device_id": "pod_1_leaf_1",
+      "panel_port": "DGE1",
+      "sonic_port": "Ethernet0",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "1x400G[200G,100G]",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": true,
+      "action_required": "RESOLVE_ARTIFACT_CONFLICT",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0002",
+      "side": "z",
+      "device_id": "pod_1_leaf_2",
+      "panel_port": "DGE1",
+      "sonic_port": "Ethernet0",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "1x400G[200G,100G]",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": true,
+      "action_required": "RESOLVE_ARTIFACT_CONFLICT",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0003",
+      "side": "z",
+      "device_id": "pod_1_leaf_1",
+      "panel_port": "DGE2",
+      "sonic_port": "Ethernet4",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "1x400G[200G,100G]",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": true,
+      "action_required": "RESOLVE_ARTIFACT_CONFLICT",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0004",
+      "side": "z",
+      "device_id": "pod_1_leaf_2",
+      "panel_port": "DGE2",
+      "sonic_port": "Ethernet4",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "1x400G[200G,100G]",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": true,
+      "action_required": "RESOLVE_ARTIFACT_CONFLICT",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0009",
+      "side": "z",
+      "device_id": "spine_1",
+      "panel_port": "DGE1",
+      "sonic_port": "Ethernet0",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "1x400G[200G,100G]",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": true,
+      "action_required": "RESOLVE_ARTIFACT_CONFLICT",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0010",
+      "side": "z",
+      "device_id": "spine_2",
+      "panel_port": "DGE1",
+      "sonic_port": "Ethernet0",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "1x400G[200G,100G]",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": true,
+      "action_required": "RESOLVE_ARTIFACT_CONFLICT",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0011",
+      "side": "z",
+      "device_id": "spine_1",
+      "panel_port": "DGE2",
+      "sonic_port": "Ethernet4",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "1x400G[200G,100G]",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": true,
+      "action_required": "RESOLVE_ARTIFACT_CONFLICT",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    },
+    {
+      "link_id": "LNK-0012",
+      "side": "z",
+      "device_id": "spine_2",
+      "panel_port": "DGE2",
+      "sonic_port": "Ethernet4",
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_paired_panels": [
+        "DGE1",
+        "DGE2"
+      ],
+      "profile_reference_mode": "2x200G",
+      "mapping_recorded_mode": "1x400G[200G,100G]",
+      "reference_mode": "2x200G",
+      "planned_mode": "1x400G[200G,100G]",
+      "mapping_vs_profile_conflict": true,
+      "action_required": "RESOLVE_ARTIFACT_CONFLICT",
+      "note": "参考画像与设计模式不同且实物未绑定；仅记录核实告警，严禁把参考画像当现场实测，严禁重排端口或自动拆口"
+    }
+  ],
+  "blockers": [
+    "DESIGN_CHECK_FAILED",
+    "MAPPING_PROFILE_BREAKOUT_CONFLICT"
+  ],
+  "warnings": [
+    "REFERENCE_MODE_DIFF"
+  ],
+  "errors": [
+    {
+      "code": "MAPPING_PROFILE_BREAKOUT_CONFLICT",
+      "file": "mapping.json",
+      "reason": "mapping.json 与 hardware_profile.reference.json 拆口模式记录矛盾: LNK-0001.z (pod_1_leaf_1:DGE1): mapping.current_breakout_mode='1x400G[200G,100G]' vs hardware_profile.current_mode='2x200G'; LNK-0002.z (pod_1_leaf_2:DGE1): mapping.current_breakout_mode='1x400G[200G,100G]' vs hardware_profile.current_mode='2x200G'; LNK-0003.z (pod_1_leaf_1:DGE2): mapping.current_breakout_mode='1x400G[200G,100G]' vs hardware_profile.current_mode='2x200G'; LNK-0004.z (pod_1_leaf_2:DGE2): mapping.current_breakout_mode='1x400G[200G,100G]' vs hardware_profile.current_mode='2x200G'",
+      "object_path": "rows[].current_breakout_mode"
+    }
+  ],
+  "devices": [],
+  "links": [],
+  "evidence": []
+}

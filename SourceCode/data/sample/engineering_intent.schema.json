@@ -1,0 +1,798 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "deployable",
+    "fabric",
+    "profile_sha256",
+    "mapping_sha256",
+    "devices",
+    "servers",
+    "links",
+    "policies",
+    "overrides",
+    "source_rules"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.1"
+    },
+    "deployable": {
+      "const": false
+    },
+    "fabric": {
+      "type": "object",
+      "required": [
+        "project",
+        "options",
+        "speed"
+      ],
+      "properties": {
+        "project": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "type": "object"
+        },
+        "speed": {
+          "enum": [
+            400,
+            "400"
+          ]
+        }
+      }
+    },
+    "profile_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "mapping_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "devices": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "role",
+          "asn",
+          "policy",
+          "access_policy",
+          "fabric_policy"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "leaf",
+              "spine",
+              "core",
+              "switch"
+            ]
+          },
+          "asn": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4294967294
+          },
+          "policy": {
+            "enum": [
+              "普通",
+              "无损 A",
+              "无损 B"
+            ]
+          },
+          "access_policy": {
+            "enum": [
+              "普通",
+              "无损 A",
+              "无损 B",
+              "继承"
+            ]
+          },
+          "fabric_policy": {
+            "enum": [
+              "普通",
+              "无损 A",
+              "无损 B",
+              "继承"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "servers": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "vlan",
+          "connections"
+        ],
+        "properties": {
+          "vlan": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4094
+          },
+          "connections": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 512
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "a",
+              "z",
+              "speed_gbps",
+              "kind"
+            ],
+            "properties": {
+              "a": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "interface",
+                      "panel",
+                      "policy",
+                      "policy_source"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interface": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "panel": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "policy": {
+                        "enum": [
+                          "普通",
+                          "无损 A",
+                          "无损 B"
+                        ]
+                      },
+                      "policy_source": {
+                        "enum": [
+                          "fabric",
+                          "access",
+                          "device"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "interface",
+                      "binding"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interface": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "binding": {
+                        "const": "NEEDS_REVIEW"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "z": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "interface",
+                      "panel",
+                      "policy",
+                      "policy_source"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interface": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "panel": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "policy": {
+                        "enum": [
+                          "普通",
+                          "无损 A",
+                          "无损 B"
+                        ]
+                      },
+                      "policy_source": {
+                        "enum": [
+                          "fabric",
+                          "access",
+                          "device"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "interface",
+                      "binding"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interface": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "binding": {
+                        "const": "NEEDS_REVIEW"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "speed_gbps": {
+                "const": 400
+              },
+              "kind": {
+                "const": "access"
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "a",
+              "z",
+              "speed_gbps",
+              "kind",
+              "bgp"
+            ],
+            "properties": {
+              "a": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "interface",
+                      "panel",
+                      "policy",
+                      "policy_source"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interface": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "panel": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "policy": {
+                        "enum": [
+                          "普通",
+                          "无损 A",
+                          "无损 B"
+                        ]
+                      },
+                      "policy_source": {
+                        "enum": [
+                          "fabric",
+                          "access",
+                          "device"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "interface",
+                      "binding"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interface": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "binding": {
+                        "const": "NEEDS_REVIEW"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "z": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "interface",
+                      "panel",
+                      "policy",
+                      "policy_source"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interface": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "panel": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "policy": {
+                        "enum": [
+                          "普通",
+                          "无损 A",
+                          "无损 B"
+                        ]
+                      },
+                      "policy_source": {
+                        "enum": [
+                          "fabric",
+                          "access",
+                          "device"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "device",
+                      "interface",
+                      "binding"
+                    ],
+                    "properties": {
+                      "device": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "interface": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "binding": {
+                        "const": "NEEDS_REVIEW"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "speed_gbps": {
+                "const": 400
+              },
+              "kind": {
+                "const": "fabric"
+              },
+              "bgp": {
+                "type": "object",
+                "required": [
+                  "a_ip",
+                  "z_ip",
+                  "admin_status"
+                ],
+                "properties": {
+                  "a_ip": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "z_ip": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "admin_status": {
+                    "enum": [
+                      "up",
+                      "down"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "policies": {
+      "type": "object",
+      "required": [
+        "无损 A",
+        "无损 B"
+      ],
+      "properties": {
+        "无损 A": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "无损 B": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        }
+      },
+      "additionalProperties": false
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sheet",
+          "key",
+          "field",
+          "initial",
+          "value",
+          "source",
+          "status"
+        ],
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "minLength": 1
+          },
+          "key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1
+          },
+          "initial": {},
+          "value": {},
+          "source": {
+            "const": "WORKBOOK_OVERRIDE"
+          },
+          "status": {
+            "const": "NEEDS_REVIEW"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "source_rules": {
+      "type": "object"
+    },
+    "classify_profiles": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "无损 A",
+          "无损 B"
+        ]
+      }
+    },
+    "advanced_qos": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "ECN-WRED": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "无损 A · Q0",
+              "无损 A · Q1",
+              "无损 A · Q2",
+              "无损 A · Q3",
+              "无损 A · Q4",
+              "无损 A · Q5",
+              "无损 A · Q6",
+              "无损 A · Q7",
+              "无损 B · Q0",
+              "无损 B · Q1",
+              "无损 B · Q2",
+              "无损 B · Q3",
+              "无损 B · Q4",
+              "无损 B · Q5",
+              "无损 B · Q6",
+              "无损 B · Q7"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "profile": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"
+              },
+              "ecn": {
+                "enum": [
+                  "ecn_all"
+                ]
+              },
+              "wred_enable": {
+                "enum": [
+                  "开启"
+                ]
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 0
+              },
+              "green_min_threshold": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999999999999
+              },
+              "green_max_threshold": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999999999999
+              },
+              "green_drop_probability": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "yellow_min_threshold": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999999999999
+              },
+              "yellow_max_threshold": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999999999999
+              },
+              "yellow_drop_probability": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "red_min_threshold": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999999999999
+              },
+              "red_max_threshold": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 999999999999999
+              },
+              "red_drop_probability": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "profile",
+              "ecn",
+              "wred_enable",
+              "weight",
+              "green_min_threshold",
+              "green_max_threshold",
+              "green_drop_probability",
+              "yellow_min_threshold",
+              "yellow_max_threshold",
+              "yellow_drop_probability",
+              "red_min_threshold",
+              "red_max_threshold",
+              "red_drop_probability"
+            ]
+          }
+        },
+        "Scheduler": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "无损 A · Q0",
+              "无损 A · Q1",
+              "无损 A · Q2",
+              "无损 A · Q3",
+              "无损 A · Q4",
+              "无损 A · Q5",
+              "无损 A · Q6",
+              "无损 A · Q7",
+              "无损 B · Q0",
+              "无损 B · Q1",
+              "无损 B · Q2",
+              "无损 B · Q3",
+              "无损 B · Q4",
+              "无损 B · Q5",
+              "无损 B · Q6",
+              "无损 B · Q7"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "profile": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"
+              },
+              "type": {
+                "enum": [
+                  "DWRR",
+                  "WRR",
+                  "STRICT"
+                ]
+              },
+              "weight": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              }
+            },
+            "required": [
+              "profile",
+              "type"
+            ]
+          }
+        },
+        "Buffer-PG": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "无损 A · PG0",
+              "无损 A · PG1",
+              "无损 A · PG2",
+              "无损 A · PG3",
+              "无损 A · PG4",
+              "无损 A · PG5",
+              "无损 A · PG6",
+              "无损 A · PG7",
+              "无损 B · PG0",
+              "无损 B · PG1",
+              "无损 B · PG2",
+              "无损 B · PG3",
+              "无损 B · PG4",
+              "无损 B · PG5",
+              "无损 B · PG6",
+              "无损 B · PG7"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "profile": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"
+              },
+              "dynamic_th": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 7
+              },
+              "min_size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 16510
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 11119104
+              },
+              "xon_offset": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 55357776
+              }
+            },
+            "required": [
+              "profile",
+              "dynamic_th",
+              "min_size",
+              "size",
+              "xon_offset"
+            ]
+          }
+        },
+        "PFC-WD": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "无损 A",
+              "无损 B"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "action": {
+                "enum": [
+                  "drop",
+                  "forward",
+                  "alert"
+                ]
+              },
+              "detection_time": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 5000
+              },
+              "restoration_time": {
+                "type": "integer",
+                "minimum": 100,
+                "maximum": 60000
+              }
+            },
+            "required": [
+              "action",
+              "detection_time",
+              "restoration_time"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

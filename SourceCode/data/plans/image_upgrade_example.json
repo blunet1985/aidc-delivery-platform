@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "change_id": "EXAMPLE-DO-NOT-EXECUTE",
+  "operation": "image_upgrade",
+  "description": "示例：两个 Leaf Pair 的滚动升级计划；所有设备、镜像、哈希均为占位内容。",
+  "change_control": {"approved": false, "maintenance_window_confirmed": false},
+  "artifact": {
+    "image_path": "/srv/sonic-images/REPLACE_WITH_APPROVED_IMAGE.bin",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "sha256_verified": false,
+    "platform_compatibility_verified": false,
+    "installer_path_reviewed": false,
+    "config_setup_reviewed": false,
+    "rc_local_migration_reviewed": false,
+    "migration_hooks_reviewed": false,
+    "config_backup_error_handling_reviewed": false
+  },
+  "preflight": {
+    "passed": false,
+    "baseline_captured": false,
+    "bootloader_type_verified": false,
+    "grub_menu_mapping_verified": false
+  },
+  "rollback": {
+    "previous_image": "SONiC-OS-REPLACE_WITH_KNOWN_GOOD_IMAGE",
+    "previous_image_verified": false,
+    "old_config_archive_verified": false,
+    "config_backup_integrity_verified": false,
+    "migration_file_manifest_verified": false,
+    "config_setup_service_verified": false,
+    "configuration_migration_compatibility_verified": false,
+    "rollback_tested": false,
+    "oob_console_verified": false,
+    "grubenv_write_readback_verified": false,
+    "one_shot_boot_behavior_verified": false,
+    "previous_image_fallback_verified": false,
+    "config_layer_isolated_or_external_restore_verified": false,
+    "candidate_commit_policy_verified": false
+  },
+  "traffic": {
+    "traffic_bearing": true,
+    "drain_verified": false,
+    "alternate_path_capacity_verified": false
+  },
+  "execution": {
+    "canary_required": true,
+    "max_unavailable_per_group": 1,
+    "max_hosts_per_batch": 8
+  },
+  "targets": [
+    {"host":"leaf-a1","management_ip":"192.0.2.11","role":"leaf","redundancy_group":"rack-a-leaf-pair","failure_domain":"rack-a","platform":"REPLACE_WITH_PLATFORM","hwsku":"REPLACE_WITH_HWSKU","expected_current_version":"REPLACE_WITH_CURRENT_VERSION","canary":true},
+    {"host":"leaf-a2","management_ip":"192.0.2.12","role":"leaf","redundancy_group":"rack-a-leaf-pair","failure_domain":"rack-a","platform":"REPLACE_WITH_PLATFORM","hwsku":"REPLACE_WITH_HWSKU","expected_current_version":"REPLACE_WITH_CURRENT_VERSION","canary":false},
+    {"host":"leaf-b1","management_ip":"192.0.2.21","role":"leaf","redundancy_group":"rack-b-leaf-pair","failure_domain":"rack-b","platform":"REPLACE_WITH_PLATFORM","hwsku":"REPLACE_WITH_HWSKU","expected_current_version":"REPLACE_WITH_CURRENT_VERSION","canary":false},
+    {"host":"leaf-b2","management_ip":"192.0.2.22","role":"leaf","redundancy_group":"rack-b-leaf-pair","failure_domain":"rack-b","platform":"REPLACE_WITH_PLATFORM","hwsku":"REPLACE_WITH_HWSKU","expected_current_version":"REPLACE_WITH_CURRENT_VERSION","canary":false}
+  ]
+}

@@ -1,0 +1,4012 @@
+{
+  "profile_id": "nws8420-ns8420-128q1a-evex-nos-1.0.2-rc1-b48",
+  "profile_version": "0.1.0",
+  "evidence_date": "2026-12-15",
+  "platform": "x86_64-huaqin-ns8420-hq-r0",
+  "hwsku": "NS8420-128Q1A",
+  "asic_vendor": "Broadcom",
+  "asic_model": "Tomahawk 5",
+  "sonic_base": "Community SONiC 202305",
+  "nos_build": "evex-nos_1.0.2~rc.1_B48",
+  "sai_version": "1.12.0",
+  "sdk_version": "6.5.29",
+  "physical_port_count": 128,
+  "source_map": "nws8420_breakout_map.json",
+  "source_map_sha256": "7d570f5733af46406de2c97bb9ea12b409ea32772678500919968b8ce88e8397",
+  "breakout_constraints": {
+    "group_count": 32,
+    "ports_per_group": 4,
+    "subgroups_per_group": 2,
+    "ports_per_subgroup": 2,
+    "subgroup_rule": "The two physical ports in one subgroup must use the same split/not-split state.",
+    "group_rule": "The two subgroups within a group may both be split into 2x200G.",
+    "approved_modes": [
+      "1x400G[200G,100G]",
+      "2x200G"
+    ],
+    "unverified_modes": [
+      "4x100G"
+    ],
+    "unverified_mode_policy": "Do not generate or deploy until vendor confirmation and device-side validation."
+  },
+  "port_model_layers": [
+    "panel_alias",
+    "sonic_parent_interface",
+    "sonic_child_interfaces",
+    "asic_lanes"
+  ],
+  "ports": [
+    {
+      "sonic_parent_interface": "Ethernet0",
+      "panel_alias": "DGE1",
+      "physical_port_index": 1,
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "current_mode": "2x200G",
+      "current_child_interfaces": [
+        "Ethernet0",
+        "Ethernet2"
+      ],
+      "current_child_speeds": [
+        "200G",
+        "200G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet4",
+      "panel_alias": "DGE2",
+      "physical_port_index": 2,
+      "breakout_group": 1,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "current_mode": "2x200G",
+      "current_child_interfaces": [
+        "Ethernet4",
+        "Ethernet6"
+      ],
+      "current_child_speeds": [
+        "200G",
+        "200G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet8",
+      "panel_alias": "DGE3",
+      "physical_port_index": 3,
+      "breakout_group": 1,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        29,
+        30,
+        31,
+        32
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet8"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet12",
+      "panel_alias": "DGE4",
+      "physical_port_index": 4,
+      "breakout_group": 1,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        25,
+        26,
+        27,
+        28
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet12"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet16",
+      "panel_alias": "DGE5",
+      "physical_port_index": 5,
+      "breakout_group": 2,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        133,
+        134,
+        135,
+        136
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet16"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet20",
+      "panel_alias": "DGE6",
+      "physical_port_index": 6,
+      "breakout_group": 2,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        129,
+        130,
+        131,
+        132
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet20"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet24",
+      "panel_alias": "DGE7",
+      "physical_port_index": 7,
+      "breakout_group": 2,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        41,
+        42,
+        43,
+        44
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet24"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet28",
+      "panel_alias": "DGE8",
+      "physical_port_index": 8,
+      "breakout_group": 2,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        45,
+        46,
+        47,
+        48
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet28"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet32",
+      "panel_alias": "DGE9",
+      "physical_port_index": 9,
+      "breakout_group": 3,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        61,
+        62,
+        63,
+        64
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet32"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet36",
+      "panel_alias": "DGE10",
+      "physical_port_index": 10,
+      "breakout_group": 3,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        57,
+        58,
+        59,
+        60
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet36"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet40",
+      "panel_alias": "DGE11",
+      "physical_port_index": 11,
+      "breakout_group": 3,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        149,
+        150,
+        151,
+        152
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet40"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet44",
+      "panel_alias": "DGE12",
+      "physical_port_index": 12,
+      "breakout_group": 3,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        145,
+        146,
+        147,
+        148
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet44"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet48",
+      "panel_alias": "DGE13",
+      "physical_port_index": 13,
+      "breakout_group": 4,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        137,
+        138,
+        139,
+        140
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet48"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet52",
+      "panel_alias": "DGE14",
+      "physical_port_index": 14,
+      "breakout_group": 4,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        141,
+        142,
+        143,
+        144
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet52"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet56",
+      "panel_alias": "DGE15",
+      "physical_port_index": 15,
+      "breakout_group": 4,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        37,
+        38,
+        39,
+        40
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet56"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet60",
+      "panel_alias": "DGE16",
+      "physical_port_index": 16,
+      "breakout_group": 4,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        33,
+        34,
+        35,
+        36
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet60"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet64",
+      "panel_alias": "DGE17",
+      "physical_port_index": 17,
+      "breakout_group": 5,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        165,
+        166,
+        167,
+        168
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet64"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet68",
+      "panel_alias": "DGE18",
+      "physical_port_index": 18,
+      "breakout_group": 5,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        161,
+        162,
+        163,
+        164
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet68"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet72",
+      "panel_alias": "DGE19",
+      "physical_port_index": 19,
+      "breakout_group": 5,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        153,
+        154,
+        155,
+        156
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet72"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet76",
+      "panel_alias": "DGE20",
+      "physical_port_index": 20,
+      "breakout_group": 5,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        157,
+        158,
+        159,
+        160
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet76"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet80",
+      "panel_alias": "DGE21",
+      "physical_port_index": 21,
+      "breakout_group": 6,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet80"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet84",
+      "panel_alias": "DGE22",
+      "physical_port_index": 22,
+      "breakout_group": 6,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        49,
+        50,
+        51,
+        52
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet84"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet88",
+      "panel_alias": "DGE23",
+      "physical_port_index": 23,
+      "breakout_group": 6,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        181,
+        182,
+        183,
+        184
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet88"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet92",
+      "panel_alias": "DGE24",
+      "physical_port_index": 24,
+      "breakout_group": 6,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        177,
+        178,
+        179,
+        180
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet92"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet96",
+      "panel_alias": "DGE25",
+      "physical_port_index": 25,
+      "breakout_group": 7,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        169,
+        170,
+        171,
+        172
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet96"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet100",
+      "panel_alias": "DGE26",
+      "physical_port_index": 26,
+      "breakout_group": 7,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        173,
+        174,
+        175,
+        176
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet100"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet104",
+      "panel_alias": "DGE27",
+      "physical_port_index": 27,
+      "breakout_group": 7,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        69,
+        70,
+        71,
+        72
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet104"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet108",
+      "panel_alias": "DGE28",
+      "physical_port_index": 28,
+      "breakout_group": 7,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        65,
+        66,
+        67,
+        68
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet108"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet112",
+      "panel_alias": "DGE29",
+      "physical_port_index": 29,
+      "breakout_group": 8,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        213,
+        214,
+        215,
+        216
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet112"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet116",
+      "panel_alias": "DGE30",
+      "physical_port_index": 30,
+      "breakout_group": 8,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        209,
+        210,
+        211,
+        212
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet116"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet120",
+      "panel_alias": "DGE31",
+      "physical_port_index": 31,
+      "breakout_group": 8,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        185,
+        186,
+        187,
+        188
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet120"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet124",
+      "panel_alias": "DGE32",
+      "physical_port_index": 32,
+      "breakout_group": 8,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        189,
+        190,
+        191,
+        192
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet124"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet128",
+      "panel_alias": "DGE33",
+      "physical_port_index": 33,
+      "breakout_group": 9,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        85,
+        86,
+        87,
+        88
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet128"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet132",
+      "panel_alias": "DGE34",
+      "physical_port_index": 34,
+      "breakout_group": 9,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        81,
+        82,
+        83,
+        84
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet132"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet136",
+      "panel_alias": "DGE35",
+      "physical_port_index": 35,
+      "breakout_group": 9,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        197,
+        198,
+        199,
+        200
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet136"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet140",
+      "panel_alias": "DGE36",
+      "physical_port_index": 36,
+      "breakout_group": 9,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        193,
+        194,
+        195,
+        196
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet140"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet144",
+      "panel_alias": "DGE37",
+      "physical_port_index": 37,
+      "breakout_group": 10,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        201,
+        202,
+        203,
+        204
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet144"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet148",
+      "panel_alias": "DGE38",
+      "physical_port_index": 38,
+      "breakout_group": 10,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        205,
+        206,
+        207,
+        208
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet148"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet152",
+      "panel_alias": "DGE39",
+      "physical_port_index": 39,
+      "breakout_group": 10,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        101,
+        102,
+        103,
+        104
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet152"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet156",
+      "panel_alias": "DGE40",
+      "physical_port_index": 40,
+      "breakout_group": 10,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        97,
+        98,
+        99,
+        100
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet156"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet160",
+      "panel_alias": "DGE41",
+      "physical_port_index": 41,
+      "breakout_group": 11,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet160"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet164",
+      "panel_alias": "DGE42",
+      "physical_port_index": 42,
+      "breakout_group": 11,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        121,
+        122,
+        123,
+        124
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet164"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet168",
+      "panel_alias": "DGE43",
+      "physical_port_index": 43,
+      "breakout_group": 11,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        217,
+        218,
+        219,
+        220
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet168"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet172",
+      "panel_alias": "DGE44",
+      "physical_port_index": 44,
+      "breakout_group": 11,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        221,
+        222,
+        223,
+        224
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet172"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet176",
+      "panel_alias": "DGE45",
+      "physical_port_index": 45,
+      "breakout_group": 12,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        117,
+        118,
+        119,
+        120
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet176"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet180",
+      "panel_alias": "DGE46",
+      "physical_port_index": 46,
+      "breakout_group": 12,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        113,
+        114,
+        115,
+        116
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet180"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet184",
+      "panel_alias": "DGE47",
+      "physical_port_index": 47,
+      "breakout_group": 12,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        109,
+        110,
+        111,
+        112
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet184"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet188",
+      "panel_alias": "DGE48",
+      "physical_port_index": 48,
+      "breakout_group": 12,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        105,
+        106,
+        107,
+        108
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet188"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet192",
+      "panel_alias": "DGE49",
+      "physical_port_index": 49,
+      "breakout_group": 13,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        225,
+        226,
+        227,
+        228
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet192"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet196",
+      "panel_alias": "DGE50",
+      "physical_port_index": 50,
+      "breakout_group": 13,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        229,
+        230,
+        231,
+        232
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet196"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet200",
+      "panel_alias": "DGE51",
+      "physical_port_index": 51,
+      "breakout_group": 13,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        237,
+        238,
+        239,
+        240
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet200"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet204",
+      "panel_alias": "DGE52",
+      "physical_port_index": 52,
+      "breakout_group": 13,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        233,
+        234,
+        235,
+        236
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet204"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet208",
+      "panel_alias": "DGE53",
+      "physical_port_index": 53,
+      "breakout_group": 14,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        93,
+        94,
+        95,
+        96
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet208"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet212",
+      "panel_alias": "DGE54",
+      "physical_port_index": 54,
+      "breakout_group": 14,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        89,
+        90,
+        91,
+        92
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet212"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet216",
+      "panel_alias": "DGE55",
+      "physical_port_index": 55,
+      "breakout_group": 14,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        241,
+        242,
+        243,
+        244
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet216"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet220",
+      "panel_alias": "DGE56",
+      "physical_port_index": 56,
+      "breakout_group": 14,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        245,
+        246,
+        247,
+        248
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet220"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet224",
+      "panel_alias": "DGE57",
+      "physical_port_index": 57,
+      "breakout_group": 15,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        253,
+        254,
+        255,
+        256
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet224"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet228",
+      "panel_alias": "DGE58",
+      "physical_port_index": 58,
+      "breakout_group": 15,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        249,
+        250,
+        251,
+        252
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet228"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet232",
+      "panel_alias": "DGE59",
+      "physical_port_index": 59,
+      "breakout_group": 15,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet232"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet236",
+      "panel_alias": "DGE60",
+      "physical_port_index": 60,
+      "breakout_group": 15,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        73,
+        74,
+        75,
+        76
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet236"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet240",
+      "panel_alias": "DGE61",
+      "physical_port_index": 61,
+      "breakout_group": 16,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        257,
+        258,
+        259,
+        260
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet240"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet244",
+      "panel_alias": "DGE62",
+      "physical_port_index": 62,
+      "breakout_group": 16,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        261,
+        262,
+        263,
+        264
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet244"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet248",
+      "panel_alias": "DGE63",
+      "physical_port_index": 63,
+      "breakout_group": 16,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        269,
+        270,
+        271,
+        272
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet248"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet252",
+      "panel_alias": "DGE64",
+      "physical_port_index": 64,
+      "breakout_group": 16,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        265,
+        266,
+        267,
+        268
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet252"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet256",
+      "panel_alias": "DGE65",
+      "physical_port_index": 65,
+      "breakout_group": 17,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        437,
+        438,
+        439,
+        440
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet256"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet260",
+      "panel_alias": "DGE66",
+      "physical_port_index": 66,
+      "breakout_group": 17,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        433,
+        434,
+        435,
+        436
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet260"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet264",
+      "panel_alias": "DGE67",
+      "physical_port_index": 67,
+      "breakout_group": 17,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        273,
+        274,
+        275,
+        276
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet264"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet268",
+      "panel_alias": "DGE68",
+      "physical_port_index": 68,
+      "breakout_group": 17,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        277,
+        278,
+        279,
+        280
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet268"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet272",
+      "panel_alias": "DGE69",
+      "physical_port_index": 69,
+      "breakout_group": 18,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        285,
+        286,
+        287,
+        288
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet272"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet276",
+      "panel_alias": "DGE70",
+      "physical_port_index": 70,
+      "breakout_group": 18,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        281,
+        282,
+        283,
+        284
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet276"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet280",
+      "panel_alias": "DGE71",
+      "physical_port_index": 71,
+      "breakout_group": 18,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        421,
+        422,
+        423,
+        424
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet280"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet284",
+      "panel_alias": "DGE72",
+      "physical_port_index": 72,
+      "breakout_group": 18,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        417,
+        418,
+        419,
+        420
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet284"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet288",
+      "panel_alias": "DGE73",
+      "physical_port_index": 73,
+      "breakout_group": 19,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        393,
+        394,
+        395,
+        396
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet288"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet292",
+      "panel_alias": "DGE74",
+      "physical_port_index": 74,
+      "breakout_group": 19,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        397,
+        398,
+        399,
+        400
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet292"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet296",
+      "panel_alias": "DGE75",
+      "physical_port_index": 75,
+      "breakout_group": 19,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        293,
+        294,
+        295,
+        296
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet296"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet300",
+      "panel_alias": "DGE76",
+      "physical_port_index": 76,
+      "breakout_group": 19,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        289,
+        290,
+        291,
+        292
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet300"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet304",
+      "panel_alias": "DGE77",
+      "physical_port_index": 77,
+      "breakout_group": 20,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        405,
+        406,
+        407,
+        408
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet304"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet308",
+      "panel_alias": "DGE78",
+      "physical_port_index": 78,
+      "breakout_group": 20,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        401,
+        402,
+        403,
+        404
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet308"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet312",
+      "panel_alias": "DGE79",
+      "physical_port_index": 79,
+      "breakout_group": 20,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        409,
+        410,
+        411,
+        412
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet312"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet316",
+      "panel_alias": "DGE80",
+      "physical_port_index": 80,
+      "breakout_group": 20,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        413,
+        414,
+        415,
+        416
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet316"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet320",
+      "panel_alias": "DGE81",
+      "physical_port_index": 81,
+      "breakout_group": 21,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        309,
+        310,
+        311,
+        312
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet320"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet324",
+      "panel_alias": "DGE82",
+      "physical_port_index": 82,
+      "breakout_group": 21,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        305,
+        306,
+        307,
+        308
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet324"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet328",
+      "panel_alias": "DGE83",
+      "physical_port_index": 83,
+      "breakout_group": 21,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        389,
+        390,
+        391,
+        392
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet328"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet332",
+      "panel_alias": "DGE84",
+      "physical_port_index": 84,
+      "breakout_group": 21,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        385,
+        386,
+        387,
+        388
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet332"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet336",
+      "panel_alias": "DGE85",
+      "physical_port_index": 85,
+      "breakout_group": 22,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        425,
+        426,
+        427,
+        428
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet336"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet340",
+      "panel_alias": "DGE86",
+      "physical_port_index": 86,
+      "breakout_group": 22,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        429,
+        430,
+        431,
+        432
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet340"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet344",
+      "panel_alias": "DGE87",
+      "physical_port_index": 87,
+      "breakout_group": 22,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        325,
+        326,
+        327,
+        328
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet344"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet348",
+      "panel_alias": "DGE88",
+      "physical_port_index": 88,
+      "breakout_group": 22,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        321,
+        322,
+        323,
+        324
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet348"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet352",
+      "panel_alias": "DGE89",
+      "physical_port_index": 89,
+      "breakout_group": 23,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        317,
+        318,
+        319,
+        320
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet352"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet356",
+      "panel_alias": "DGE90",
+      "physical_port_index": 90,
+      "breakout_group": 23,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        313,
+        314,
+        315,
+        316
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet356"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet360",
+      "panel_alias": "DGE91",
+      "physical_port_index": 91,
+      "breakout_group": 23,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        441,
+        442,
+        443,
+        444
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet360"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet364",
+      "panel_alias": "DGE92",
+      "physical_port_index": 92,
+      "breakout_group": 23,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        445,
+        446,
+        447,
+        448
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet364"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet368",
+      "panel_alias": "DGE93",
+      "physical_port_index": 93,
+      "breakout_group": 24,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        341,
+        342,
+        343,
+        344
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet368"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet372",
+      "panel_alias": "DGE94",
+      "physical_port_index": 94,
+      "breakout_group": 24,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        337,
+        338,
+        339,
+        340
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet372"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet376",
+      "panel_alias": "DGE95",
+      "physical_port_index": 95,
+      "breakout_group": 24,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        301,
+        302,
+        303,
+        304
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet376"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet380",
+      "panel_alias": "DGE96",
+      "physical_port_index": 96,
+      "breakout_group": 24,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        297,
+        298,
+        299,
+        300
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet380"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet384",
+      "panel_alias": "DGE97",
+      "physical_port_index": 97,
+      "breakout_group": 25,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        457,
+        458,
+        459,
+        460
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet384"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet388",
+      "panel_alias": "DGE98",
+      "physical_port_index": 98,
+      "breakout_group": 25,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        461,
+        462,
+        463,
+        464
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet388"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet392",
+      "panel_alias": "DGE99",
+      "physical_port_index": 99,
+      "breakout_group": 25,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        357,
+        358,
+        359,
+        360
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet392"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet396",
+      "panel_alias": "DGE100",
+      "physical_port_index": 100,
+      "breakout_group": 25,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        353,
+        354,
+        355,
+        356
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet396"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet400",
+      "panel_alias": "DGE101",
+      "physical_port_index": 101,
+      "breakout_group": 26,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        333,
+        334,
+        335,
+        336
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet400"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet404",
+      "panel_alias": "DGE102",
+      "physical_port_index": 102,
+      "breakout_group": 26,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        329,
+        330,
+        331,
+        332
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet404"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet408",
+      "panel_alias": "DGE103",
+      "physical_port_index": 103,
+      "breakout_group": 26,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        473,
+        474,
+        475,
+        476
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet408"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet412",
+      "panel_alias": "DGE104",
+      "physical_port_index": 104,
+      "breakout_group": 26,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        477,
+        478,
+        479,
+        480
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet412"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet416",
+      "panel_alias": "DGE105",
+      "physical_port_index": 105,
+      "breakout_group": 27,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        373,
+        374,
+        375,
+        376
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet416"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet420",
+      "panel_alias": "DGE106",
+      "physical_port_index": 106,
+      "breakout_group": 27,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        369,
+        370,
+        371,
+        372
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet420"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet424",
+      "panel_alias": "DGE107",
+      "physical_port_index": 107,
+      "breakout_group": 27,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        349,
+        350,
+        351,
+        352
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet424"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet428",
+      "panel_alias": "DGE108",
+      "physical_port_index": 108,
+      "breakout_group": 27,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        345,
+        346,
+        347,
+        348
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet428"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet432",
+      "panel_alias": "DGE109",
+      "physical_port_index": 109,
+      "breakout_group": 28,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        449,
+        450,
+        451,
+        452
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet432"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet436",
+      "panel_alias": "DGE110",
+      "physical_port_index": 110,
+      "breakout_group": 28,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        453,
+        454,
+        455,
+        456
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet436"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet440",
+      "panel_alias": "DGE111",
+      "physical_port_index": 111,
+      "breakout_group": 28,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        469,
+        470,
+        471,
+        472
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet440"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet444",
+      "panel_alias": "DGE112",
+      "physical_port_index": 112,
+      "breakout_group": 28,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        465,
+        466,
+        467,
+        468
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet444"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet448",
+      "panel_alias": "DGE113",
+      "physical_port_index": 113,
+      "breakout_group": 29,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        365,
+        366,
+        367,
+        368
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet448"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet452",
+      "panel_alias": "DGE114",
+      "physical_port_index": 114,
+      "breakout_group": 29,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        361,
+        362,
+        363,
+        364
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet452"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet456",
+      "panel_alias": "DGE115",
+      "physical_port_index": 115,
+      "breakout_group": 29,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        489,
+        490,
+        491,
+        492
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet456"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet460",
+      "panel_alias": "DGE116",
+      "physical_port_index": 116,
+      "breakout_group": 29,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        493,
+        494,
+        495,
+        496
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet460"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet464",
+      "panel_alias": "DGE117",
+      "physical_port_index": 117,
+      "breakout_group": 30,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        485,
+        486,
+        487,
+        488
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet464"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet468",
+      "panel_alias": "DGE118",
+      "physical_port_index": 118,
+      "breakout_group": 30,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        481,
+        482,
+        483,
+        484
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet468"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet472",
+      "panel_alias": "DGE119",
+      "physical_port_index": 119,
+      "breakout_group": 30,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        381,
+        382,
+        383,
+        384
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet472"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet476",
+      "panel_alias": "DGE120",
+      "physical_port_index": 120,
+      "breakout_group": 30,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        377,
+        378,
+        379,
+        380
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet476"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet480",
+      "panel_alias": "DGE121",
+      "physical_port_index": 121,
+      "breakout_group": 31,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        505,
+        506,
+        507,
+        508
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet480"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet484",
+      "panel_alias": "DGE122",
+      "physical_port_index": 122,
+      "breakout_group": 31,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        509,
+        510,
+        511,
+        512
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet484"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet488",
+      "panel_alias": "DGE123",
+      "physical_port_index": 123,
+      "breakout_group": 31,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        501,
+        502,
+        503,
+        504
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet488"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet492",
+      "panel_alias": "DGE124",
+      "physical_port_index": 124,
+      "breakout_group": 31,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        497,
+        498,
+        499,
+        500
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet492"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet496",
+      "panel_alias": "DGE125",
+      "physical_port_index": 125,
+      "breakout_group": 32,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 1,
+      "asic_lanes": [
+        9,
+        10,
+        11,
+        12
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet496"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet500",
+      "panel_alias": "DGE126",
+      "physical_port_index": 126,
+      "breakout_group": 32,
+      "breakout_subgroup": 1,
+      "subgroup_slot": 2,
+      "asic_lanes": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet500"
+      ],
+      "current_child_speeds": [
+        "100G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet504",
+      "panel_alias": "DGE127",
+      "physical_port_index": 127,
+      "breakout_group": 32,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 3,
+      "asic_lanes": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet504"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    },
+    {
+      "sonic_parent_interface": "Ethernet508",
+      "panel_alias": "DGE128",
+      "physical_port_index": 128,
+      "breakout_group": 32,
+      "breakout_subgroup": 2,
+      "subgroup_slot": 4,
+      "asic_lanes": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "current_mode": "1x400G[200G,100G]",
+      "current_child_interfaces": [
+        "Ethernet508"
+      ],
+      "current_child_speeds": [
+        "400G"
+      ],
+      "profile_approved_modes": [
+        "1x400G[200G,100G]",
+        "2x200G"
+      ],
+      "raw_reported_modes": [
+        "1x400G[200G,100G]",
+        "2x200G",
+        "4x100G"
+      ],
+      "four_by_100g_status": "unverified_not_allowed"
+    }
+  ]
+}
