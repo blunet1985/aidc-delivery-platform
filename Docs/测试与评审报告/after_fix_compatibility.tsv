@@ -1,7 +1,0 @@
-A_only_PFC	PASS	PASS	-	OK
-B_only_PFC	PASS	PASS	-	OK
-A_class_only	PASS	PASS	-	OK
-changed_vlan	PASS	PASS	-	OK
-changed_priority	PASS	PASS	-	OK
-mixed_vlan	FAIL	FAIL	WORKBOOK_INTENT_VLAN_MISMATCH	OK
-6 cases, 0 require review
